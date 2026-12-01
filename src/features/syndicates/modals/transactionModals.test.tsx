@@ -196,7 +196,7 @@ describe('UnstakingVotePower', () => {
     expect(useModalStore.getState().errorType).toBeNull()
   })
 
-  it('closes and resets the progress on success (which tryUnstakeVotePower never reports)', () => {
+  it('closes and resets the progress on success (tryUnstakeVotePower clears it instead)', () => {
     const { resetActionProgressState } = setup()
 
     updateMockState('wax', { actionProgressState: RequestState.Succeeded })

@@ -98,10 +98,11 @@ describe('CustodianDashboard', () => {
     expect(graphqlHooks.useMsigsProposals).toHaveBeenLastCalledWith('kavian')
   })
 
-  it('asks for the proposals of an undefined DAO on a union', () => {
+  it("asks for a union's own proposals", () => {
     setup('kavianunn')
 
-    expect(graphqlHooks.useMsigsProposals).toHaveBeenLastCalledWith(undefined)
+    // Before: unionDAOFinder('kavianunn'), i.e. undefined.
+    expect(graphqlHooks.useMsigsProposals).toHaveBeenLastCalledWith('kavianunn')
   })
 
   describe('on a planet', () => {
@@ -245,7 +246,7 @@ describe('CustodianDashboard', () => {
       expect(proposalType().value).toBe('dtap_reward')
     })
 
-    it("proposes a DTAP rate for the union's planet: 50% while the slider shows 5", async () => {
+    it("proposes the DTAP rate the slider shows for the union's planet, 5% by default", async () => {
       const { trySetDtapConfigs } = setup('kavianunn')
       type('title', titled.proposalTitle)
       type('destination', 'dest.wam')
@@ -257,7 +258,8 @@ describe('CustodianDashboard', () => {
 
       expect(trySetDtapConfigs).toHaveBeenCalledWith({
         dac_id: 'kavianunn',
-        claim_rate_perc_x100: 5000,
+        // Before: 5000 (50%) while the slider showed 5.
+        claim_rate_perc_x100: 500,
         destination: 'dest.wam',
         planet_name: 'kavian.world',
         proposer: 'kavian.dac',
@@ -267,6 +269,23 @@ describe('CustodianDashboard', () => {
       expect(screen.getByRole('slider', { name: 'slider-ex-6' })).toHaveAttribute(
         'aria-valuenow',
         '5'
+      )
+    })
+
+    it('proposes the rate the slider is moved to', async () => {
+      const { trySetDtapConfigs } = setup('kavianunn')
+      type('title', titled.proposalTitle)
+      type('destination', 'dest.wam')
+      type('description', titled.proposalDescription)
+      const slider = screen.getByRole('slider', { name: 'slider-ex-6' })
+      fireEvent.keyDown(slider, { key: 'End' })
+
+      expect(slider).toHaveAttribute('aria-valuenow', '10')
+      await click('Create Proposal')
+      confirm()
+
+      expect(trySetDtapConfigs).toHaveBeenCalledWith(
+        expect.objectContaining({ claim_rate_perc_x100: 1000 })
       )
     })
   })

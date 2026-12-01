@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor } from '@testing-library/react'
 import {
   buildCandidate,
   buildDaoDetails,
@@ -131,26 +131,48 @@ describe('SyndicatesSidebar', () => {
   })
 
   describe('open state', () => {
-    it("can't be closed on desktop: it reopens straight away", () => {
-      const { setIsSyndicatesSidebarOpen } = setup()
+    it('opens on desktop when shown, and can be closed and reopened there', async () => {
+      const { setIsSyndicatesSidebarOpen } = setup({ isOpen: false })
+      expect(setIsSyndicatesSidebarOpen.mock.calls).toEqual([[true]])
 
       // The ellipsis in the drawer header.
       fireEvent.click(document.querySelector('.chakra-modal__header > div'))
 
-      expect(setIsSyndicatesSidebarOpen.mock.calls).toEqual([[false], [true]])
+      // Before: it reopened straight away.
+      expect(setIsSyndicatesSidebarOpen.mock.calls).toEqual([[true], [false]])
+      // The drawer animates out.
+      await waitFor(() =>
+        expect(screen.queryByRole('button', { name: 'Planet Details' })).not.toBeInTheDocument()
+      )
+
+      fireEvent.click(screen.getByText('Governance'))
       expect(button('Planet Details')).toBeInTheDocument()
     })
 
-    it("closes below desktop, and can't be opened there", () => {
+    it('closes below desktop when shown, and can be opened there', () => {
       mockScreen.isNotDesktop = true
       const { setIsSyndicatesSidebarOpen } = setup()
 
-      expect(setIsSyndicatesSidebarOpen).toHaveBeenCalledWith(false)
+      expect(setIsSyndicatesSidebarOpen.mock.calls).toEqual([[false]])
       expect(screen.queryByRole('button', { name: 'Planet Details' })).not.toBeInTheDocument()
 
+      // e.g. the top bar's toggle. Before: it closed again straight away.
       act(() => setMockState('wax', { isSyndicatesSidebarOpen: true }))
 
+      expect(setIsSyndicatesSidebarOpen.mock.calls).toEqual([[false]])
+      expect(button('Planet Details')).toBeInTheDocument()
+    })
+
+    it('follows the screen when it crosses the desktop size', () => {
+      const { setIsSyndicatesSidebarOpen, view } = setup()
+
+      mockScreen.isNotDesktop = true
+      view.rerender(<SyndicatesSidebar />)
       expect(setIsSyndicatesSidebarOpen).toHaveBeenLastCalledWith(false)
+
+      mockScreen.isNotDesktop = false
+      view.rerender(<SyndicatesSidebar />)
+      expect(setIsSyndicatesSidebarOpen).toHaveBeenLastCalledWith(true)
     })
   })
 

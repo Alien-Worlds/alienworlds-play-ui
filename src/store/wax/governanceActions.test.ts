@@ -481,13 +481,14 @@ describe('vote power', () => {
     expect(dueInSeconds(main.syncAi.planets)).toBe(15)
   })
 
-  it('tryStakeVotePower leaves the action in progress after a transaction error', async () => {
+  it('tryStakeVotePower marks a transaction error as failed', async () => {
     const { actions, state } = setup({ waxState: { lastTransactionError: 'expired' } })
 
     await expect(actions.tryStakeVotePower(stakeInput)).resolves.toBe(false)
 
     expect(mockToastErrorMessage).toHaveBeenCalledWith('expired')
-    expect(state.actionProgressState).toBe(RequestState.InProgress)
+    // Before: it stayed InProgress, which disabled SignVoteModal's buttons.
+    expect(state.actionProgressState).toBe(RequestState.Failed)
   })
 
   it('tryStakeVotePower marks the action failed when the effect throws', async () => {
@@ -502,39 +503,48 @@ describe('vote power', () => {
     expect(mockToastErrorMessage).toHaveBeenCalledWith('Staking Vote Power Failed.')
   })
 
-  it('tryUnstakeVotePower sends the quantity but never reports success', async () => {
+  it('tryUnstakeVotePower sends the quantity, reports success and clears the progress', async () => {
     const { actions, api, state } = setup()
 
-    await expect(actions.tryUnstakeVotePower('5.0000 KAV')).resolves.toBeNull()
-
-    expect(api.unStakeVotePower).toHaveBeenCalledWith('5.0000 KAV')
-    expect(mockToastMessage).not.toHaveBeenCalled()
-    // Stays in progress: SignVoteModal disables its buttons until something resets it.
+    const result = actions.tryUnstakeVotePower('5.0000 KAV')
     expect(state.actionProgressState).toBe(RequestState.InProgress)
+
+    await expect(result).resolves.toBe(true)
+    expect(api.unStakeVotePower).toHaveBeenCalledWith('5.0000 KAV')
+    expect(mockToastMessage).toHaveBeenCalledWith('Unstaking Vote Power successfully.')
+    // Before: no toast, and it stayed InProgress, which disabled SignVoteModal's buttons. Not
+    // Succeeded either: the unstaking modal has already closed, and SignVoteModal closes on it.
+    expect(state.actionProgressState).toBeNull()
   })
 
   it('tryUnstakeVotePower marks a transaction error as failed', async () => {
     const { actions, state } = setup({ waxState: { lastTransactionError: 'locked' } })
 
-    await actions.tryUnstakeVotePower('5.0000 KAV')
+    await expect(actions.tryUnstakeVotePower('5.0000 KAV')).resolves.toBe(false)
 
     expect(mockToastErrorMessage).toHaveBeenCalledWith('locked')
     expect(state.actionProgressState).toBe(RequestState.Failed)
     expect(state.lastTransactionError).toBeNull()
   })
 
-  it('tryUnstakeVotePower reports a thrown error as a success message', async () => {
+  it('tryUnstakeVotePower toasts a thrown error, or a default message', async () => {
     const unStakeVotePower = jest.fn(async () => {
       throw new Error('rejected')
     })
     const { actions, state } = setup({ api: { unStakeVotePower } })
 
-    await actions.tryUnstakeVotePower('5.0000 KAV')
+    await expect(actions.tryUnstakeVotePower('5.0000 KAV')).resolves.toBe(false)
 
     expect(state.actionProgressState).toBe(RequestState.Failed)
-    expect(mockToastMessage).toHaveBeenCalledWith(
-      'Unstaking Vote Power successfully. Error: rejected'
-    )
+    // Before: "Unstaking Vote Power successfully. Error: rejected", as a success toast.
+    expect(mockToastErrorMessage).toHaveBeenCalledWith('rejected')
+    expect(mockToastMessage).not.toHaveBeenCalled()
+
+    unStakeVotePower.mockImplementationOnce(async () => {
+      throw {}
+    })
+    await actions.tryUnstakeVotePower('5.0000 KAV')
+    expect(mockToastErrorMessage).toHaveBeenLastCalledWith('Unstaking Vote Power Failed.')
   })
 })
 
@@ -554,13 +564,14 @@ describe('wax.tryVotingCandidates', () => {
     expect(dueInSeconds(main.syncAi.selectedDacCandidatesCustodians)).toBe(2)
   })
 
-  it('leaves the action in progress after a transaction error (the 10s auto-reset clears it)', async () => {
+  it('marks a transaction error as failed', async () => {
     const { actions, state, main } = setup({ waxState: { lastTransactionError: 'max votes' } })
 
     await expect(actions.tryVotingCandidates(votes)).resolves.toBe(false)
 
     expect(mockToastErrorMessage).toHaveBeenCalledWith('max votes')
-    expect(state.actionProgressState).toBe(RequestState.InProgress)
+    // Before: it stayed InProgress until the 10s auto-reset.
+    expect(state.actionProgressState).toBe(RequestState.Failed)
     expect(main.autoExpireVoteDACCandidates).toBe(10)
   })
 
