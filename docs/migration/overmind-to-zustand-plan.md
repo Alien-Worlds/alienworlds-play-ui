@@ -357,21 +357,27 @@ logically isolated, or shared with another feature."
     `main.showGovernanceCandidatesPage`; and five modals nothing opens: `ResigningCandidancyModal`,
     `NotEnoughTokensGenericModal`, `ProposalErrorModal`, `SignMemberTermsModal`,
     `UnstakeCandidancyModal`.
-- Bugs the tests pin down (not fixed; each test says what happens today):
-  - `tryUnstakeVotePower` never reports success: no toast, and `actionProgressState` stays
-    `InProgress`, which keeps `SignVoteModal`'s buttons disabled. A thrown error toasts
-    "Unstaking Vote Power successfully. …". `tryStakeVotePower` and `tryVotingCandidates` also
-    leave it `InProgress` after a transaction error (votes are reset by the 10s auto-expiry,
-    staking isn't).
-  - `SyndicatesSidebar` forces its open state to "is desktop": it can't be closed on desktop (it
-    reopens at once) or opened below 992px, so `PlanetSelect` / `PlanetDetails` / the top bar
-    toggle are overridden.
+- Fixed on `fix/syndicates-bugs` (5.4.0), before the move. Each changed test says what it used to
+  do:
+  - Vote progress: `tryUnstakeVotePower` now toasts its success and clears `actionProgressState`
+    (the unstaking modal has already closed, and `SignVoteModal` would close on a `Succeeded`).
+    A thrown error is an error toast; it used to toast "Unstaking Vote Power successfully. …".
+    After a transaction error, `tryStakeVotePower`, `tryUnstakeVotePower` and
+    `tryVotingCandidates` set `Failed`; the first two used to leave it `InProgress`, which kept
+    `SignVoteModal`'s buttons disabled (votes were reset by the 10s auto-expiry, staking wasn't).
+  - `SyndicatesSidebar` sets its open state from the screen size only when shown and when the
+    screen crosses the desktop size, so it can be closed on desktop and opened below 992px (the top
+    bar's toggle). It used to force it on every change. `PlanetDetails` no longer opens it on mount
+    (that would now open it over the page on mobile); the sidebar opens itself on desktop.
+  - `CustodianDashboard` asks for a union's own proposals (it used to ask for
+    `unionDAOFinder(union)`, i.e. `undefined`), and the DTAP slider is controlled and starts at 5%,
+    so it proposes the rate it shows (it showed 5% but proposed 50% until moved).
+- Bugs the tests still pin down (not fixed; each test says what happens today):
   - "Add Vote Power" in the sidebar opens its modal and sends `stake_vote_power` twice.
   - `PlanetaryCustodianBudget` reloads the DAO info (two requests) every time it changes, because
     its effect depends on the `selectedDacInfo` that `getDAOInfo` writes.
-  - `CustodianDashboard`: on a union it asks for the proposals of `unionDAOFinder(union)`, i.e.
-    `undefined`; the DTAP slider shows 5% but proposes 50% until moved; a claimed budget is never
-    detected (executed claims are filtered out before being counted).
+  - `CustodianDashboard`: a claimed budget is never detected (executed claims are filtered out
+    before being counted).
   - `ManageCandidacy`: the message can't be edited, every change is put back to the profile's
     description.
   - `UnstakingVotePower`: for a candidate it opens `ErrorModal`, then closes itself, which clears
@@ -422,7 +428,8 @@ away in the final phase below.
      templates; the unused user points hook deleted). (5.3.8)
 7. `missions` (own namespace, with `web3`). (done, 5.3.9)
    Then `syndicates` (largest). Characterisation tests first, as for mining and missions (done,
-   `feature/syndicates-testing`); then decide which of the bugs above to fix before the move.
+   `feature/syndicates-testing`, #119), then four of the bugs they found (`fix/syndicates-bugs`),
+   then the move.
 8. **Final: session/auth** — once features no longer read session state from Overmind:
    - Move login / logout / `switchWallet` / session restore out of `main/actions.ts` into Zustand,
      writing `sessionStore` directly.
@@ -453,7 +460,7 @@ now-merged `feature/<name>-testing-tailwind-store-refactor` branches from PR #67
 - `feature/profile-store-zustand-migration`, `feature/leaderboard-store-zustand-migration`,
   `feature/outpost-store-zustand-migration`, `feature/shared-queries-zustand-migration`
 - `feature/missions-testing`, `fix/missions-bugs`, `feature/missions-store-zustand-migration`
-- `feature/syndicates-testing`
+- `feature/syndicates-testing`, `fix/syndicates-bugs`
 
 Release flow: cut `release/x.y.z` from `main` with a "Bump version" commit (`package.json` and
 the sidebar footer), merge each finished branch into it (since 5.3.9, straight into the release

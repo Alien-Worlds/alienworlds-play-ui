@@ -55,11 +55,13 @@ beforeEach(() => {
 })
 
 describe('PlanetDetails', () => {
-  it('reports the visit for the planet in the URL and opens the syndicates sidebar', () => {
+  it('reports the visit for the planet in the URL, leaving the sidebar alone', () => {
     const { showGovernanceDetailsPage, setIsSyndicatesSidebarOpen } = setup()
 
     expect(showGovernanceDetailsPage).toHaveBeenCalledWith('kavian')
-    expect(setIsSyndicatesSidebarOpen).toHaveBeenCalledWith(true)
+    // Before: it opened the sidebar, which then opened over the page on mobile too once the
+    // sidebar stopped forcing its state. The sidebar now opens itself on desktop.
+    expect(setIsSyndicatesSidebarOpen).not.toHaveBeenCalled()
   })
 
   it('loads the selected planet, not the one in the URL', () => {
