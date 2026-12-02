@@ -1,6 +1,5 @@
 import SessionKit, { Session } from '@wharfkit/session'
 import { IAsset } from 'atomicassets/build/API/Explorer/Objects'
-import { ErrorTypes } from 'features/syndicates/types/governanceTypes'
 import { DateTime, Duration } from 'luxon'
 import { derived } from 'overmind'
 import { getDefaultSyncAi } from 'store/main/helpers'
@@ -19,8 +18,6 @@ export type SyncAI = {
   tlmBalance: SyncInfo
   resources: SyncInfo
   terms: SyncInfo
-  refunds: SyncInfo
-  selectedDacCandidatesCustodians: SyncInfo
   rewardsClaims: SyncInfo
   accountStatus: SyncInfo
 }
@@ -40,12 +37,6 @@ type MainState = {
   isWorkInProgress: boolean
   miningGameState: MiningGameState
   runtimeInSeconds: number
-  isSigningDACTerms: boolean
-  autoExpireSigningDACTerms: number
-  signingDACTermsState: SigningDACTermsState
-  modalErrorState: ErrorTypes
-  isVotingDACCandidates: boolean
-  autoExpireVoteDACCandidates: number
   lastMineBounty: string
   lastMineCountdown: string
   sessionKit: SessionKit
@@ -65,11 +56,6 @@ export enum MiningGameState {
   WorkInProgress = 6,
 }
 
-export enum SigningDACTermsState {
-  Unknown,
-  Signing,
-}
-
 export const defaultState: MainState = {
   isFocusedWindow: true,
   syncAi: getDefaultSyncAi(),
@@ -83,7 +69,6 @@ export const defaultState: MainState = {
   isMining: false,
   isClaiming: false,
   isWorkInProgress: false,
-  modalErrorState: null,
   miningGameState: derived((state: MainState) => {
     if (state.isClaiming) return MiningGameState.Claiming
 
@@ -104,14 +89,6 @@ export const defaultState: MainState = {
     return MiningGameState.Unknown
   }),
   runtimeInSeconds: 0,
-  isSigningDACTerms: false,
-  autoExpireSigningDACTerms: null,
-  signingDACTermsState: derived((state: MainState) => {
-    if (state.isSigningDACTerms) return SigningDACTermsState.Signing
-    return SigningDACTermsState.Unknown
-  }),
-  isVotingDACCandidates: false,
-  autoExpireVoteDACCandidates: null,
   lastMineBounty: null,
   lastMineCountdown: null,
   sessionKit: null,

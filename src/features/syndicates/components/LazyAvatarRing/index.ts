@@ -1,1 +1,0 @@
-export { LazyAvatarRing } from './LazyAvatarRing'

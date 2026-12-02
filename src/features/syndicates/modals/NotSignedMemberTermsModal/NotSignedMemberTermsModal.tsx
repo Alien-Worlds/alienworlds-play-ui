@@ -15,21 +15,19 @@ import {
 } from '@chakra-ui/react'
 import { PlanetImage } from 'features/mining/components/PlanetLand/Components/PlanetImage'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { motion } from 'framer-motion'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { DaoDetailsResponse } from 'graphql/types'
 import { useNavigate } from 'react-router-dom'
 import { useModalStore } from 'shared/store/modalStore'
 import { Colors } from 'shared/util/colors'
-import { useAppState } from 'store'
 import { PagePath } from 'store/main/types'
 
 const AnimatedBox = motion(Box)
 
 const NotSignedMemberTermsModal = () => {
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
 
   const secondaryModals = useModalStore((state) => state.secondaryModals)
   const setSecondaryModalActive = useModalStore((state) => state.setSecondaryModalActive)

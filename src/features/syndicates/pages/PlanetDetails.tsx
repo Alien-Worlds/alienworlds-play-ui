@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo } from 'react'
+import { memo, useMemo } from 'react'
 
 import { CustodianIcon, PendingIcon } from '@alien-worlds/icons'
 import { PlaceRing } from '@alien-worlds/uikit'
@@ -7,6 +7,8 @@ import { GlossaryInfoIcon } from 'features/glossary/components/GlossaryInfoIcon/
 import { TooltipLocations } from 'features/glossary/utils/glossaryConst'
 import { MemberTermsStatusBadge } from 'features/syndicates/components/MemberTermsStatusBadge/MemberTermsStatusBadge'
 import { ProposalsTableVirtualised } from 'features/syndicates/components/ProposalsTableVirtualised/ProposalsTableVirtualised'
+import { useGovernancePageVisit } from 'features/syndicates/hooks/useGovernancePageVisit'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { useDaoGlobals } from 'graphql/hooks/useDaoGlobals'
 import { useMsigsProposals } from 'graphql/hooks/useMsigsProposals'
@@ -21,18 +23,11 @@ import {
   getISODateUTC,
 } from 'shared/util/helpers'
 import { useScreenSize } from 'shared/util/hooks'
-import { useActions, useAppState } from 'store'
 import { PagePath } from 'store/main/types'
 import { v4 } from 'uuid'
 
 export const PlanetDetails = () => {
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
-
-  const {
-    main: { showGovernanceDetailsPage },
-  } = useActions()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
 
   const { isMobile } = useScreenSize()
   const navigate = useNavigate()
@@ -54,10 +49,8 @@ export const PlanetDetails = () => {
     useMsigsProposals(memoizedSelectedDacId)
   const loading = msigsProposalsLoading || daoLoading || daoDetailsLoading
 
-  useEffect(() => {
-    // The sidebar opens itself on desktop when shown.
-    showGovernanceDetailsPage(planetId)
-  }, [])
+  // The sidebar opens itself on desktop when shown.
+  useGovernancePageVisit(PagePath.GovernanceDetails, planetId)
 
   const CustodianListCard = memo(() => {
     return (

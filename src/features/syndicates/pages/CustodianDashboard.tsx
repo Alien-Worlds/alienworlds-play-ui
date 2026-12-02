@@ -16,6 +16,8 @@ import {
 } from '@chakra-ui/react'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
 import { ProposalsTableVirtualised } from 'features/syndicates/components/ProposalsTableVirtualised/ProposalsTableVirtualised'
+import { useGovernancePageVisit } from 'features/syndicates/hooks/useGovernancePageVisit'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import {
   DaoChangeConfigs,
   DaoDTAPPayload,
@@ -33,7 +35,7 @@ import Select from 'react-select'
 import { useModalStore } from 'shared/store/modalStore'
 import { Colors } from 'shared/util/colors'
 import { dacUnionIdToPlanet, isUnionDAO } from 'shared/util/helpers'
-import { useActions, useAppState } from 'store'
+import { PagePath } from 'store/main/types'
 
 const proposalTypes: { value: string; label: string }[] = [
   { value: 'dtap_reward', label: 'DTAP Reward' },
@@ -120,19 +122,12 @@ const customStyles = {
 }
 
 export const CustodianDashboard = () => {
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
-  const {
-    wax: {
-      tryClaimBudget,
-      tryCreateNewProposal,
-      tryChangeDaoConfigs,
-      trySetDtapConfigs,
-      tryChangeElectionDuration,
-    },
-    main: { showGovernanceCustodianDashboard },
-  } = useActions()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const tryClaimBudget = useSyndicatesStore((state) => state.tryClaimBudget)
+  const tryCreateNewProposal = useSyndicatesStore((state) => state.tryCreateNewProposal)
+  const tryChangeDaoConfigs = useSyndicatesStore((state) => state.tryChangeDaoConfigs)
+  const trySetDtapConfigs = useSyndicatesStore((state) => state.trySetDtapConfigs)
+  const tryChangeElectionDuration = useSyndicatesStore((state) => state.tryChangeElectionDuration)
   const setSecondaryModalActive = useModalStore((state) => state.setSecondaryModalActive)
 
   const { msigsProposals, loading }: { msigsProposals: MsigsResponse[]; loading: boolean } =
@@ -388,8 +383,8 @@ export const CustodianDashboard = () => {
     }
   }, [daoDetails])
 
+  useGovernancePageVisit(PagePath.GovernanceCustodianDashboard, planetId)
   useEffect(() => {
-    showGovernanceCustodianDashboard(planetId)
     setProposalTo('')
     setProposalMemo('')
     setProposalItem('')

@@ -26,6 +26,7 @@ import { css } from '@emotion/react'
 import { PlanetImage } from 'features/mining/components/PlanetLand/Components/PlanetImage'
 import { getPlanetGradient, PlanetImageSizes } from 'features/mining/utils/planet'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { Formik } from 'formik'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { useWalletDaoDetails } from 'graphql/hooks/useWalletDaoDetails'
@@ -53,7 +54,6 @@ import { validateAmount } from 'shared/util/formhelper'
 import { convertPlanetIdToName, getSyndicatesCurrentPage } from 'shared/util/helpers'
 import { PlanetIcon, PlanetIconRGB } from 'shared/util/icons'
 import { formatNumber } from 'shared/util/numbers'
-import { useActions, useAppState } from 'store'
 
 import { Constants } from '../../../../shared/util/constants'
 
@@ -64,12 +64,9 @@ const iconStyle: any = {
 }
 
 export const ConvertPlanetaryTokenModal = () => {
-  const {
-    wax: { tryStake, tryUnstake },
-  } = useActions()
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const tryStake = useSyndicatesStore((state) => state.tryStake)
+  const tryUnstake = useSyndicatesStore((state) => state.tryUnstake)
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   const walletId = useSessionStore((state) => state.walletId)
   const isDemoUser = useSessionStore((state) => state.isDemoUser)
   const primaryModals = useModalStore((state) => state.primaryModals)

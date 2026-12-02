@@ -13,20 +13,19 @@ import {
   Image,
 } from '@chakra-ui/react'
 import AlienWorldsLogo from 'assets/images/alienworlds-db-logo_full_color.svg'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { motion } from 'framer-motion'
 import { capitalize } from 'lodash'
 import { useModalStore } from 'shared/store/modalStore'
 import { Colors } from 'shared/util/colors'
 import { getUnionPlanetName, openInNewTab } from 'shared/util/helpers'
-import { useAppState } from 'store'
 const AnimatedBox = motion(Box)
 
 const UserWhiteListModal = () => {
   const secondaryModals = useModalStore((state) => state.secondaryModals)
   const setSecondaryModalActive = useModalStore((state) => state.setSecondaryModalActive)
-  const {
-    wax: { selectedDacId, userWhitelistStatus },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const userWhitelistStatus = useSyndicatesStore((state) => state.userWhitelistStatus)
   // Opened with a custodian status only after an arbiter was switched to custodian on this union
   const isSwitchedToCustodian = userWhitelistStatus === 'custodian'
   const isArbiter = userWhitelistStatus === 'arbiter'

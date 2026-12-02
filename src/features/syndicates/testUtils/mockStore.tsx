@@ -2,7 +2,12 @@ import React from 'react'
 
 import { ChakraProvider } from '@chakra-ui/react'
 import { act, render } from '@testing-library/react'
+import {
+  getInitialSyndicatesState,
+  useSyndicatesStore,
+} from 'features/syndicates/store/syndicatesStore'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { useModalStore } from 'shared/store/modalStore'
 import { theme } from 'shared/styles/theme'
 import { create } from 'zustand'
 
@@ -11,9 +16,14 @@ import { create } from 'zustand'
 // then call `mockStore({ state, actions })` in the test (or a beforeEach). Namespaces not passed
 // are empty objects, so components can destructure them.
 //
-// Unlike the missions stand-in it is reactive: `setMockState` merges into a namespace and
-// re-renders the components reading it, like an Overmind mutation. Action mocks can call it to
-// play out what the real action writes (e.g. a sidebar toggle the component then reacts to).
+// What moved to Zustand is seeded into its stores, each store getting the fields it owns:
+// `useSyndicatesStore` (the selected DAO, the progress, the payloads, the transactions…) and
+// `useModalStore` (the drawer view). So tests written against Overmind's `wax` state and actions
+// keep working. Passing an action replaces the store's real one (e.g. a jest.fn to assert on).
+// What is still Overmind's (currentTag, termsAccepted) is read from `state` as before.
+//
+// It is reactive: `setMockState` merges into a namespace and re-renders the components reading
+// it, like a mutation. Action mocks can call it to play out what the real action writes.
 
 type Namespaces = Record<string, Record<string, any>>
 
@@ -27,6 +37,35 @@ const useOvermindMock = create<{ state: Namespaces; actions: Namespaces }>(() =>
   actions: withNamespaces(),
 }))
 
+const syndicatesReal = useSyndicatesStore.getState()
+const modalReal = useModalStore.getState()
+
+// Gives the syndicates store the fields it owns, resetting the rest. The modal store (shared, set
+// up by the tests themselves) is only patched.
+const seedZustandStores = (fields: Record<string, any>) => {
+  const owned = (real: object) =>
+    Object.fromEntries(Object.entries(fields).filter(([key]) => key in real))
+  useSyndicatesStore.setState(
+    { ...syndicatesReal, ...getInitialSyndicatesState(), ...owned(syndicatesReal) },
+    true
+  )
+  useModalStore.setState({
+    selectedDrawerView: null,
+    setSelectedDrawerView: modalReal.setSelectedDrawerView,
+    ...owned({ selectedDrawerView: null, setSelectedDrawerView: null }),
+  })
+}
+
+// Patches (doesn't reset) the owned fields, for changes made after the render.
+const patchZustandStores = (fields: Record<string, any>) => {
+  const pick = (real: object) =>
+    Object.fromEntries(Object.entries(fields).filter(([key]) => key in real))
+  const syndicates = pick(syndicatesReal)
+  if (Object.keys(syndicates).length) useSyndicatesStore.setState(syndicates)
+  const modal = pick({ selectedDrawerView: null })
+  if (Object.keys(modal).length) useModalStore.setState(modal)
+}
+
 export const storeMock = {
   useAppState: () => useOvermindMock((store) => store.state),
   useActions: () => useOvermindMock((store) => store.actions),
@@ -38,6 +77,7 @@ export const mockStore = ({
   actions,
 }: { state?: Namespaces; actions?: Namespaces } = {}) => {
   useOvermindMock.setState({ state: withNamespaces(state), actions: withNamespaces(actions) })
+  seedZustandStores({ ...state?.wax, ...state?.main, ...actions?.wax, ...actions?.main })
   return useOvermindMock.getState()
 }
 
@@ -49,6 +89,7 @@ export const setMockState = (namespace: string, fields: Record<string, any>) => 
   useOvermindMock.setState(({ state }) => ({
     state: { ...state, [namespace]: { ...state[namespace], ...fields } },
   }))
+  patchZustandStores(fields)
 }
 
 /** `setMockState` wrapped in act, for a test body (e.g. a transaction finishing). */

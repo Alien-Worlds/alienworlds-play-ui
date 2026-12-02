@@ -1,11 +1,7 @@
 import { render, screen } from '@testing-library/react'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 
 import { PlanetaryTokens } from './PlanetaryTokens'
-
-const mockUseAppState = jest.fn()
-jest.mock('store', () => ({
-  useAppState: () => mockUseAppState(),
-}))
 
 jest.mock('shared/store/sessionStore', () => ({
   useSessionStore: (selector: (state: unknown) => unknown) =>
@@ -31,12 +27,15 @@ jest.mock('features/syndicates/components/LoadingSpinner/LoadingSpinner', () => 
 }))
 
 describe('PlanetaryTokens', () => {
+  beforeEach(() => {
+    useSyndicatesStore.setState({ selectedDacId: 'eyeke' })
+  })
+
   afterEach(() => {
     jest.clearAllMocks()
   })
 
   it('renders a loading spinner while wallet dao details or user dao balances are loading', () => {
-    mockUseAppState.mockReturnValue({ wax: { selectedDacId: 'eyeke' } })
     mockUseWalletDaoDetails.mockReturnValue({ walletDaoDetails: null, loading: true })
     mockUseUserDaoBalances.mockReturnValue({ userDaoBalances: {}, loading: false })
 
@@ -44,8 +43,19 @@ describe('PlanetaryTokens', () => {
     expect(screen.getByTestId('loading-spinner')).toBeInTheDocument()
   })
 
+  it("reads the wallet's details for the selected planet", () => {
+    useSyndicatesStore.setState({ selectedDacId: 'magor' })
+    mockUseWalletDaoDetails.mockReturnValue({ walletDaoDetails: null, loading: true })
+    mockUseUserDaoBalances.mockReturnValue({ userDaoBalances: {}, loading: false })
+
+    render(<PlanetaryTokens />)
+
+    expect(mockUseWalletDaoDetails).toHaveBeenCalledWith(
+      expect.objectContaining({ dacId: 'magor' })
+    )
+  })
+
   it('renders a row per planet from userDaoBalances, excluding testa', () => {
-    mockUseAppState.mockReturnValue({ wax: { selectedDacId: 'eyeke' } })
     mockUseWalletDaoDetails.mockReturnValue({
       walletDaoDetails: { stake_details: { available_tlm_in_dao: '0' } },
       loading: false,
@@ -70,7 +80,6 @@ describe('PlanetaryTokens', () => {
   })
 
   it('renders the staked planetary TLM header', () => {
-    mockUseAppState.mockReturnValue({ wax: { selectedDacId: 'eyeke' } })
     mockUseWalletDaoDetails.mockReturnValue({
       walletDaoDetails: { stake_details: { available_tlm_in_dao: '0' } },
       loading: false,

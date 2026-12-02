@@ -8,9 +8,15 @@ import { graphqlHooks, mockGraphql } from 'features/syndicates/testUtils/graphql
 import { mockStore, renderSyndicates } from 'features/syndicates/testUtils/mockStore'
 import { useModalStore } from 'shared/store/modalStore'
 import { useSessionStore } from 'shared/store/sessionStore'
+import { collectEvent } from 'shared/util/analytics'
 
 import { ManageCandidacy } from './ManageCandidacy'
 
+jest.mock('shared/util/analytics', () => ({ collectEvent: jest.fn() }))
+jest.mock(
+  'shared/util/config',
+  () => jest.requireActual('features/syndicates/testUtils/mocks').configMock
+)
 jest.mock('store', () => jest.requireActual('features/syndicates/testUtils/mockStore').storeMock)
 jest.mock(
   'graphql/hooks/useDaoDetails',
@@ -33,6 +39,8 @@ const candidate = buildCandidate({
   profile: { description: 'I will build things.', image: 'https://img.test/cand1.png' },
 })
 
+const mockCollectEvent = collectEvent as jest.Mock
+
 const setup = ({ currentTag = null, isActive = true } = {}) => {
   mockGraphql({
     daoDetails: buildDaoDetails({
@@ -45,13 +53,12 @@ const setup = ({ currentTag = null, isActive = true } = {}) => {
     activateNewCandidate: jest.fn(),
     updateCandidancyProposal: jest.fn(),
   }
-  const main = { showGovernanceManageCandidacyPage: jest.fn() }
-  mockStore({ state: { wax: { selectedDacId: 'kavian', currentTag } }, actions: { wax, main } })
+  mockStore({ state: { wax: { selectedDacId: 'kavian', currentTag } }, actions: { wax } })
   renderSyndicates(<ManageCandidacy />, {
     at: '/syndicates/kavian/manage',
     path: '/syndicates/:planetId/manage',
   })
-  return { ...wax, ...main }
+  return { ...wax }
 }
 
 const proposal = (givenName: string) => ({
@@ -88,9 +95,12 @@ beforeEach(() => {
 
 describe('ManageCandidacy', () => {
   it('reports the visit for the planet in the URL', () => {
-    const { showGovernanceManageCandidacyPage } = setup()
+    setup()
 
-    expect(showGovernanceManageCandidacyPage).toHaveBeenCalledWith('kavian')
+    expect(mockCollectEvent).toHaveBeenCalledWith({
+      name: 'page_visit',
+      fields: { location: '/syndicates/:planetId/manage', planet: 'kavian' },
+    })
     expect(graphqlHooks.useDaoDetails).toHaveBeenLastCalledWith('kavian')
   })
 

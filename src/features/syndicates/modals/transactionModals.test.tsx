@@ -14,6 +14,7 @@ import {
 import { mockGraphql } from 'features/syndicates/testUtils/graphqlMock'
 import { mockApolloClient } from 'features/syndicates/testUtils/mocks'
 import {
+  currentPath,
   mockStore,
   renderSyndicates,
   updateMockState,
@@ -255,48 +256,54 @@ describe('CancelProposalModal', () => {
 describe('LockCandidancyModal', () => {
   const candidacy = { wallet: 'voter.wam', dacName: 'kavian', candidate: '{}' }
 
-  it('registers the candidacy kept in wax.dacCandidacyProposalPayload, then refetches', async () => {
-    const daoDetails = buildDaoDetails()
-    const daoGlobals = buildDaoGlobals()
-    const walletDaoDetails = buildWalletDaoDetails()
-    mockGraphql({ daoDetails, daoGlobals, walletDaoDetails })
-    const wax = { registerNewCandidate: jest.fn() }
+  const setup = (registered: boolean) => {
+    mockGraphql({ daoDetails: buildDaoDetails(), daoGlobals: buildDaoGlobals() })
+    const wax = { registerNewCandidate: jest.fn(async () => registered) }
     mockStore({
       state: { wax: { selectedDacId: 'kavian', dacCandidacyProposalPayload: candidacy } },
       actions: { wax },
     })
     open('LockCandidancyModal')
-    renderSyndicates(<LockCandidancyModal />)
+    renderSyndicates(<LockCandidancyModal />, { at: '/syndicates/kavian/register' })
+    return wax
+  }
+
+  it('registers the candidacy kept in wax.dacCandidacyProposalPayload, then opens Manage Candidacy', async () => {
+    const wax = setup(true)
 
     await click('Yes, Become Candidate')
 
-    expect(wax.registerNewCandidate).toHaveBeenCalledWith({
-      candidacyProposal: candidacy,
-      selectedDac: daoDetails,
-      daoGlobals,
-      daoWalletDetails: walletDaoDetails,
-    })
+    expect(wax.registerNewCandidate).toHaveBeenCalledWith(candidacy)
     expect(isOpen('LockCandidancyModal')).toBe(false)
+    expect(currentPath()).toBe('/syndicates/kavian/manage')
     expect(mockApolloClient.refetchQueries).toHaveBeenCalledWith({ include: [DAO_DETAILS_QUERY] })
+  })
+
+  it("stays where it is when the registration doesn't go through", async () => {
+    setup(false)
+
+    await click('Yes, Become Candidate')
+
+    expect(currentPath()).toBe('/syndicates/kavian/register')
   })
 })
 
 describe('WithDrawCandidancyModal', () => {
-  it('withdraws the candidacy kept in wax.generatedCandidancyProposal', async () => {
+  it('withdraws the candidacy kept in wax.generatedCandidancyProposal, then goes back to Become a Candidate', async () => {
     const candidacy = { wallet: 'voter.wam', dacName: 'kavian', isCandidateActive: true }
-    const wax = { withdrawCandidate: jest.fn() }
+    const wax = { withdrawCandidate: jest.fn(async () => true) }
     mockStore({
-      // selectedDacCandidates is never filled, so the avatar always falls back.
-      state: { wax: { selectedDacCandidates: null, generatedCandidancyProposal: candidacy } },
+      state: { wax: { selectedDacId: 'kavian', generatedCandidancyProposal: candidacy } },
       actions: { wax },
     })
     open('WithDrawCandidancyModal')
-    renderSyndicates(<WithDrawCandidancyModal />)
+    renderSyndicates(<WithDrawCandidancyModal />, { at: '/syndicates/kavian/manage' })
 
     await click('Yes, Withdraw my Candidacy')
 
     expect(isOpen('WithDrawCandidancyModal')).toBe(false)
     expect(wax.withdrawCandidate).toHaveBeenCalledWith(candidacy)
+    expect(currentPath()).toBe('/syndicates/kavian/register')
   })
 })
 

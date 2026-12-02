@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import {
   buildCandidate,
   buildDaoDetails,
@@ -14,10 +15,16 @@ import {
 } from 'features/syndicates/testUtils/mockStore'
 import { useModalStore } from 'shared/store/modalStore'
 import { useSessionStore } from 'shared/store/sessionStore'
+import { collectEvent } from 'shared/util/analytics'
 import { toastErrorMessage } from 'store/main/actions'
 
 import { CandidateListPage } from './CandidateListPage'
 
+jest.mock('shared/util/analytics', () => ({ collectEvent: jest.fn() }))
+jest.mock(
+  'shared/util/config',
+  () => jest.requireActual('features/syndicates/testUtils/mocks').configMock
+)
 jest.mock('store', () => jest.requireActual('features/syndicates/testUtils/mockStore').storeMock)
 jest.mock('store/main/actions', () => ({ toastErrorMessage: jest.fn() }))
 jest.mock(
@@ -86,6 +93,8 @@ type Setup = {
   walletDaoDetails?: any
 }
 
+const mockCollectEvent = collectEvent as jest.Mock
+
 const setup = ({
   candidates = [cand1, cand2, cand3],
   walletIdParam,
@@ -99,7 +108,6 @@ const setup = ({
       setMockState('wax', { votedCandidatesList: list })
     ),
   }
-  const main = { showGovernanceSignCandidateVotePage: jest.fn() }
   mockStore({
     state: {
       wax: {
@@ -109,7 +117,7 @@ const setup = ({
         selectedDacCandidateWalletId,
       },
     },
-    actions: { wax, main },
+    actions: { wax },
   })
   const base = '/syndicates/kavian/signcandidatevote'
   renderSyndicates(<CandidateListPage />, {
@@ -119,7 +127,7 @@ const setup = ({
       '/syndicates/:planetId/signcandidatevote/:walletId',
     ],
   })
-  return { ...wax, ...main }
+  return { ...wax }
 }
 
 const voted = (updateVotedCandidates: jest.Mock) =>
@@ -134,11 +142,12 @@ beforeEach(() => {
 
 describe('CandidateListPage', () => {
   it('reports the visit with the planet and candidate from the URL', () => {
-    const { showGovernanceSignCandidateVotePage } = setup({ walletIdParam: 'cand2.wam' })
+    setup({ walletIdParam: 'cand2.wam' })
 
-    expect(showGovernanceSignCandidateVotePage).toHaveBeenCalledWith({
-      id: 'kavian',
-      walletId: 'cand2.wam',
+    expect(useSyndicatesStore.getState().selectedDacCandidateWalletId).toBe('cand2.wam')
+    expect(mockCollectEvent).toHaveBeenCalledWith({
+      name: 'page_visit',
+      fields: { location: '/syndicates/:planetId/signcandidatevote', planet: 'kavian' },
     })
   })
 

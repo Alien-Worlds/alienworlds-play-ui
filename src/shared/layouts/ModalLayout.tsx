@@ -16,16 +16,11 @@ import { CancelProposalModal } from 'features/syndicates/modals/CancelProposalMo
 import { ConvertPlanetaryTokenModal } from 'features/syndicates/modals/ConvertPlanetaryTokenModal'
 import { ErrorModal } from 'features/syndicates/modals/ErrorModal'
 import { LockCandidancyModal } from 'features/syndicates/modals/LockCandidancyModal'
-import { NotEnoughTokensGenericModal } from 'features/syndicates/modals/NotEnoughTokensGenericModal'
 import { NotEnoughTokensToBecomeCandidateModal } from 'features/syndicates/modals/NotEnoughTokensToBecomeCandidateModal'
 import { NotEnoughTokensToVoteModal } from 'features/syndicates/modals/NotEnoughTokensToVoteModal/'
 import { NotSignedMemberTermsModal } from 'features/syndicates/modals/NotSignedMemberTermsModal'
-import { ProposalErrorModal } from 'features/syndicates/modals/ProposalErrorModal'
-import { ResigningCandidancyModal } from 'features/syndicates/modals/ResigningCandidancyModal'
-import { SignMemberTermsModal } from 'features/syndicates/modals/SignMemberTermsModal/SignMemberTermsModal'
 import { SignVoteModal } from 'features/syndicates/modals/SignVoteModal'
 import { StakingVotePowerWithReleaseTimer } from 'features/syndicates/modals/StakingVotePowerWithReleaseTimer'
-import { UnstakeCandidancyModal } from 'features/syndicates/modals/UnstakeCandidancyModal'
 import { UnstakingVotePower } from 'features/syndicates/modals/UnstakingVotePower'
 import { UserWhiteListModal } from 'features/syndicates/modals/UserWhiteListModal'
 import { WithDrawCandidancyModal } from 'features/syndicates/modals/WithDrawCandidancyModal'
@@ -47,11 +42,8 @@ const ModalLayout = () => {
       {primaryModals.CancelProposalModal && <CancelProposalModal />}
       {primaryModals.LockCandidancyModal && <LockCandidancyModal />}
       {primaryModals.ConvertPlanataryTokenModal && <ConvertPlanetaryTokenModal />}
-      {primaryModals.ProposalErrorModal && <ProposalErrorModal />}
-      {primaryModals.ResigningCustodianModal && <ResigningCandidancyModal />}
       {primaryModals.SignVoteModal && <SignVoteModal />}
       {primaryModals.StakingVotePowerWithRelease && <StakingVotePowerWithReleaseTimer />}
-      {primaryModals.UnstakeCandidancyModal && <UnstakeCandidancyModal />}
       {primaryModals.UnstakingVotePower && <UnstakingVotePower />}
       {primaryModals.WithDrawCandidancyModal && <WithDrawCandidancyModal />}
       {primaryModals.OutpostDisclaimerModal && <OutpostDisclaimerModal />}
@@ -66,11 +58,9 @@ const ModalLayout = () => {
       {secondaryModals.VideoPlayerModal && <VideoPlayerModal />}
       {secondaryModals.ExternalLinkDisclaimerModal && <ExternalLinkDisclaimerModal />}
       {secondaryModals.BlockchainSubmitDisclaimerModal && <BlockchainSubmitDisclaimerModal />}
-      {secondaryModals.SignMemberTermsModal && <SignMemberTermsModal />}
       {secondaryModals.NotSignedMemberTermsModal && <NotSignedMemberTermsModal />}
       {secondaryModals.SubmitLoreModal && <SubmitLoreModal />}
       {secondaryModals.NotEnoughTokensToVoteModal && <NotEnoughTokensToVoteModal />}
-      {secondaryModals.NotEnoughTokensGenericModal && <NotEnoughTokensGenericModal />}
       {secondaryModals.NotEnoughTokensToBecomeCandidateModal && (
         <NotEnoughTokensToBecomeCandidateModal />
       )}

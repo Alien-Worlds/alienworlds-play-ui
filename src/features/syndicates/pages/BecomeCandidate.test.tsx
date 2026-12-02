@@ -1,4 +1,5 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import {
   buildDaoDetails,
   buildDaoGlobals,
@@ -9,9 +10,15 @@ import { mockStore, renderSyndicates } from 'features/syndicates/testUtils/mockS
 import { useAssetsStore } from 'shared/store/assetsStore'
 import { useModalStore } from 'shared/store/modalStore'
 import { useSessionStore } from 'shared/store/sessionStore'
+import { collectEvent } from 'shared/util/analytics'
 
 import { BecomeCandidate } from './BecomeCandidate'
 
+jest.mock('shared/util/analytics', () => ({ collectEvent: jest.fn() }))
+jest.mock(
+  'shared/util/config',
+  () => jest.requireActual('features/syndicates/testUtils/mocks').configMock
+)
 jest.mock('store', () => jest.requireActual('features/syndicates/testUtils/mockStore').storeMock)
 jest.mock(
   'graphql/hooks/useDaoDetails',
@@ -47,6 +54,8 @@ type Setup = {
   isSwitched?: boolean
 }
 
+const mockCollectEvent = collectEvent as jest.Mock
+
 const setup = ({
   selectedDacId = 'kavian',
   planetId = selectedDacId,
@@ -59,13 +68,12 @@ const setup = ({
     checkWhitelist: jest.fn(async () => isWhiteListed),
     switchWhitelistToCustodian: jest.fn(async () => isSwitched),
   }
-  const main = { showGovernanceBecomeCandidatePage: jest.fn() }
-  mockStore({ state: { wax: { selectedDacId, currentTag } }, actions: { wax, main } })
+  mockStore({ state: { wax: { selectedDacId, currentTag } }, actions: { wax } })
   const view = renderSyndicates(<BecomeCandidate />, {
     at: `/syndicates/${planetId}/register`,
     path: '/syndicates/:planetId/register',
   })
-  return { ...wax, ...main, view }
+  return { ...wax, view }
 }
 
 const message = () => document.querySelector('textarea[name="message"]')
@@ -99,11 +107,13 @@ beforeEach(() => {
 
 describe('BecomeCandidate', () => {
   it('clears the candidacy payload and reports the visit on mount', () => {
-    const { setDacCandidacyProposalPayload, showGovernanceBecomeCandidatePage, checkWhitelist } =
-      setup()
+    const { setDacCandidacyProposalPayload, checkWhitelist } = setup()
 
     expect(setDacCandidacyProposalPayload).toHaveBeenCalledWith(null)
-    expect(showGovernanceBecomeCandidatePage).toHaveBeenCalledWith('kavian')
+    expect(mockCollectEvent).toHaveBeenCalledWith({
+      name: 'page_visit',
+      fields: { location: '/syndicates/:planetId/register', planet: 'kavian' },
+    })
     expect(checkWhitelist).not.toHaveBeenCalled()
   })
 
@@ -113,13 +123,14 @@ describe('BecomeCandidate', () => {
     expect(checkWhitelist).toHaveBeenCalledWith('kavianunn')
   })
 
-  it('reads the selected planet', () => {
+  it('selects the planet in the URL and reads it', () => {
     setup({ selectedDacId: 'magor', planetId: 'kavian' })
 
-    expect(graphqlHooks.useDaoDetails).toHaveBeenLastCalledWith('magor')
-    expect(graphqlHooks.useDaoGlobals).toHaveBeenLastCalledWith('magor')
+    expect(useSyndicatesStore.getState().selectedDacId).toBe('kavian')
+    expect(graphqlHooks.useDaoDetails).toHaveBeenLastCalledWith('kavian')
+    expect(graphqlHooks.useDaoGlobals).toHaveBeenLastCalledWith('kavian')
     expect(graphqlHooks.useWalletDaoDetails).toHaveBeenLastCalledWith({
-      dacId: 'magor',
+      dacId: 'kavian',
       walletId: 'voter.wam',
     })
   })

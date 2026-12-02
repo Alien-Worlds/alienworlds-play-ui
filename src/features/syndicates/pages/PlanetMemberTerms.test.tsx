@@ -5,10 +5,15 @@ import { mockStore, renderSyndicates } from 'features/syndicates/testUtils/mockS
 import { useGetMemberTerms } from 'shared/hooks/queries/wax/useGetMemberTerms'
 import { useModalStore } from 'shared/store/modalStore'
 import { useSessionStore } from 'shared/store/sessionStore'
-import { SigningDACTermsState } from 'store/main/state'
+import { collectEvent } from 'shared/util/analytics'
 
 import { PlanetMemberTerms } from './PlanetMemberTerms'
 
+jest.mock('shared/util/analytics', () => ({ collectEvent: jest.fn() }))
+jest.mock(
+  'shared/util/config',
+  () => jest.requireActual('features/syndicates/testUtils/mocks').configMock
+)
 jest.mock('store', () => jest.requireActual('features/syndicates/testUtils/mockStore').storeMock)
 jest.mock(
   'graphql/hooks/useDaoDetails',
@@ -34,21 +39,19 @@ jest.mock('shared/hooks/queries/wax/useGetMemberTerms', () => ({ useGetMemberTer
 
 const mockUseGetMemberTerms = useGetMemberTerms as jest.Mock
 
-const setup = ({
-  signingDACTermsState = SigningDACTermsState.Unknown,
-  selectedDacId = 'kavian',
-} = {}) => {
+const mockCollectEvent = collectEvent as jest.Mock
+
+const setup = ({ isSigningDACTerms = false, selectedDacId = 'kavian' } = {}) => {
   const wax = { signPlanetMemberTerms: jest.fn() }
-  const main = { showGovernanceMemberTerms: jest.fn() }
   mockStore({
-    state: { wax: { selectedDacId }, main: { signingDACTermsState } },
-    actions: { wax, main },
+    state: { wax: { selectedDacId, isSigningDACTerms } },
+    actions: { wax },
   })
   renderSyndicates(<PlanetMemberTerms />, {
-    at: '/syndicates/kavian/memberterms',
+    at: `/syndicates/${selectedDacId}/memberterms`,
     path: '/syndicates/:planetId/memberterms',
   })
-  return { ...wax, ...main }
+  return { ...wax }
 }
 
 beforeEach(() => {
@@ -63,9 +66,12 @@ beforeEach(() => {
 
 describe('PlanetMemberTerms', () => {
   it('reports the visit for the planet in the URL', () => {
-    const { showGovernanceMemberTerms } = setup()
+    setup()
 
-    expect(showGovernanceMemberTerms).toHaveBeenCalledWith('kavian')
+    expect(mockCollectEvent).toHaveBeenCalledWith({
+      name: 'page_visit',
+      fields: { location: '/syndicates/:planetId/memberterms', planet: 'kavian' },
+    })
   })
 
   it("shows the selected planet's current terms", () => {
@@ -99,8 +105,8 @@ describe('PlanetMemberTerms', () => {
     expect(useModalStore.getState().primaryModals.LoginModal).toBe(true)
   })
 
-  it('shows the signing state from main.signingDACTermsState', () => {
-    setup({ signingDACTermsState: SigningDACTermsState.Signing })
+  it('shows the signing state while the terms are being signed', () => {
+    setup({ isSigningDACTerms: true })
 
     expect(screen.getByRole('button', { name: 'Signing Member Terms..' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Sign Member Terms' })).not.toBeInTheDocument()

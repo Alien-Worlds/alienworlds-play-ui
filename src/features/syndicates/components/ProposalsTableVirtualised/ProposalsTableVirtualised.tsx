@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 
 import { Flex } from '@chakra-ui/react'
 import { ProposalDrawer } from 'features/syndicates/components/ProposalDrawer/ProposalDrawer'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { FlattenedProposal } from 'features/syndicates/types/governanceTypes'
 import {
   getProposalHoverColor,
@@ -15,7 +16,6 @@ import { find, get, isEmpty, some, toNumber } from 'lodash'
 import { useLocation } from 'react-router-dom'
 import { AutoSizer, Table, InfiniteLoader } from 'react-virtualized'
 import { useModalStore } from 'shared/store/modalStore'
-import { useAppState } from 'store'
 
 import 'react-virtualized/styles.css'
 
@@ -25,9 +25,7 @@ const ProposalsTableVirtualised = () => {
     (state) => state.closeSyndicatesProposalDrawer
   )
   const syndicatesProposalDrawer = useModalStore((state) => state.syndicatesProposalDrawer)
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
 
   const { msigsProposals }: { msigsProposals: MsigsResponse[] } = useMsigsProposals(selectedDacId)
   const { pathname } = useLocation()

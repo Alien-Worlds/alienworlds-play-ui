@@ -11,8 +11,9 @@ import { useAssetsStore } from 'shared/store/assetsStore'
 import { useModalStore } from 'shared/store/modalStore'
 import { useSessionStore } from 'shared/store/sessionStore'
 
-// Overmind's wax.selectedDrawerView, set by the top bar's drawer tabs and read by the main drawer,
-// and wax.isSyndicatesSidebarOpen, which the top bar toggles on mobile syndicates pages.
+// modalStore's selectedDrawerView, set by the top bar's drawer tabs and read by the main drawer,
+// and the syndicates store's isSyndicatesSidebarOpen, which the top bar toggles on mobile
+// syndicates pages (both were Overmind's wax state).
 //
 // The indexes don't line up: the tabs are Mining 0, Missions 1, Landowner 2, the tab icons are
 // Mining 0, Governance 1, Missions 2, Land 3, and the drawer shows Mining 0, Syndicates 1,
@@ -167,7 +168,7 @@ describe('MainDrawer', () => {
     expect(screen.getByText(view)).toBeInTheDocument()
   })
 
-  it('follows wax.selectedDrawerView', () => {
+  it('follows the selected drawer view', () => {
     useModalStore.setState({ isMainDrawerOpen: true })
     mockStore({ state: { wax: { selectedDrawerView: 0 } } })
     renderSyndicates(<MainDrawer />)

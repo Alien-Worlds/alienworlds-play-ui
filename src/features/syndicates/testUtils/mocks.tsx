@@ -32,6 +32,16 @@ export const uikitMock = {
   ),
 }
 
+// The active DAO ids come from the environment (none in CI), and the syndicates pages' visit
+// sends a planet that isn't among them back to planet select.
+export const configMock = {
+  config: {
+    ...jest.requireActual('shared/util/config').config,
+    ActiveDacIds:
+      'eyeke,kavian,magor,naron,nerix,veles,eyekeunn,kavianunn,magorunn,naronunn,neriunn,velesunn',
+  },
+}
+
 // The glossary store imports Overmind's main actions (and the Wharf wallets).
 export const glossaryIconMock = {
   GlossaryInfoIcon: () => null,

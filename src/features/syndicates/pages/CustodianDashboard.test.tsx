@@ -4,9 +4,15 @@ import { graphqlHooks, mockGraphql } from 'features/syndicates/testUtils/graphql
 import { stubResizeObserver } from 'features/syndicates/testUtils/mocks'
 import { mockStore, renderSyndicates } from 'features/syndicates/testUtils/mockStore'
 import { useModalStore } from 'shared/store/modalStore'
+import { collectEvent } from 'shared/util/analytics'
 
 import { CustodianDashboard } from './CustodianDashboard'
 
+jest.mock('shared/util/analytics', () => ({ collectEvent: jest.fn() }))
+jest.mock(
+  'shared/util/config',
+  () => jest.requireActual('features/syndicates/testUtils/mocks').configMock
+)
 jest.mock('store', () => jest.requireActual('features/syndicates/testUtils/mockStore').storeMock)
 jest.mock(
   'graphql/hooks/useDaoDetails',
@@ -43,18 +49,19 @@ const actionNames = [
   'tryChangeElectionDuration',
 ] as const
 
+const mockCollectEvent = collectEvent as jest.Mock
+
 const setup = (selectedDacId = 'kavian') => {
   const wax = Object.fromEntries(actionNames.map((name) => [name, jest.fn()])) as Record<
     (typeof actionNames)[number],
     jest.Mock
   >
-  const main = { showGovernanceCustodianDashboard: jest.fn() }
-  mockStore({ state: { wax: { selectedDacId } }, actions: { wax, main } })
+  mockStore({ state: { wax: { selectedDacId } }, actions: { wax } })
   renderSyndicates(<CustodianDashboard />, {
     at: `/syndicates/${selectedDacId}/dashboard`,
     path: '/syndicates/:planetId/dashboard',
   })
-  return { ...wax, ...main }
+  return { ...wax }
 }
 
 const proposalType = () => screen.getByLabelText('Select proposal type') as HTMLSelectElement
@@ -91,9 +98,12 @@ beforeEach(() => {
 
 describe('CustodianDashboard', () => {
   it('reports the visit for the planet in the URL', () => {
-    const { showGovernanceCustodianDashboard } = setup()
+    setup()
 
-    expect(showGovernanceCustodianDashboard).toHaveBeenCalledWith('kavian')
+    expect(mockCollectEvent).toHaveBeenCalledWith({
+      name: 'page_visit',
+      fields: { location: '/syndicates/:planetId/dashboard', planet: 'kavian' },
+    })
     expect(graphqlHooks.useDaoDetails).toHaveBeenLastCalledWith('kavian')
     expect(graphqlHooks.useMsigsProposals).toHaveBeenLastCalledWith('kavian')
   })

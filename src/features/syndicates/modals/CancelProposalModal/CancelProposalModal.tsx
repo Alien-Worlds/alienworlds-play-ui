@@ -16,24 +16,23 @@ import {
   useBreakpointValue,
   Flex,
 } from '@chakra-ui/react'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { ProposalStateButton } from 'features/syndicates/utils/GovernanceHelper'
 import { motion } from 'framer-motion'
 import { MSIGS_QUERY } from 'graphql/queries/msigs'
 import { useModalStore } from 'shared/store/modalStore'
 import { useSessionStore } from 'shared/store/sessionStore'
 import { Colors } from 'shared/util/colors'
-import { useActions, useAppState } from 'store'
 
 const AnimatedBox = motion(Box)
 
 const CancelProposalModal = () => {
-  const {
-    wax: { selectedDacId, dacCustodianProposalPayload },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const dacCustodianProposalPayload = useSyndicatesStore(
+    (state) => state.dacCustodianProposalPayload
+  )
   const walletId = useSessionStore((state) => state.walletId)
-  const {
-    wax: { tryCancelProposal },
-  } = useActions()
+  const tryCancelProposal = useSyndicatesStore((state) => state.tryCancelProposal)
   const primaryModals = useModalStore((state) => state.primaryModals)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)
   const client = useApolloClient()

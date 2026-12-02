@@ -4,12 +4,12 @@ import { PlanetIcon, PlanetIcon2 } from '@alien-worlds/icons'
 import { Button } from '@alien-worlds/uikit'
 import { Flex, Text, Image, Grid, GridItem, useBreakpointValue } from '@chakra-ui/react'
 import { DaoSelect } from 'features/syndicates/components/DaoSelect'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { getPlanetImages } from 'features/syndicates/utils/GovernanceHelper'
 import { generatePath, useNavigate } from 'react-router-dom'
 import { useModalStore } from 'shared/store/modalStore'
 import { Colors } from 'shared/util/colors'
 import { unionDAOFinder } from 'shared/util/helpers'
-import { useActions } from 'store'
 import { PagePath } from 'store/main/types'
 
 export const SyndicatesView = () => {
@@ -26,9 +26,8 @@ export const SyndicatesView = () => {
     base: '40px',
     sm: '48px',
   })
-  const {
-    wax: { getDAOInfo, setSelectedDacId },
-  } = useActions()
+  const getDAOInfo = useSyndicatesStore((state) => state.getDAOInfo)
+  const setSelectedDacId = useSyndicatesStore((state) => state.setSelectedDacId)
   const toggleMainDrawer = useModalStore((state) => state.toggleMainDrawer)
   const navigate = useNavigate()
   return (

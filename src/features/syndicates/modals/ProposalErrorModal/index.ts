@@ -1,1 +1,0 @@
-export { ProposalErrorModal } from './ProposalErrorModal'

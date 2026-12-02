@@ -23,6 +23,7 @@ import {
   mockStore,
   renderSyndicates,
   setMockState,
+  updateMockState,
 } from 'features/syndicates/testUtils/mockStore'
 import { useModalStore } from 'shared/store/modalStore'
 import { useSessionStore } from 'shared/store/sessionStore'
@@ -209,15 +210,13 @@ describe('PlanetSelectionSmall', () => {
 })
 
 describe('PlanetaryCustodianBudget', () => {
-  it("shows the DAO info's budget and reloads it whenever the info changes", () => {
-    // Each load writes a new selectedDacInfo, which the effect depends on: it would load forever,
-    // so the stand-in stops writing after three loads.
-    let loads = 0
+  it("shows the DAO info's budget, loading the info once per DAO", () => {
+    // Each load stores a new object: the effect must not depend on it, or it would load forever.
+    // Before, it reloaded whenever the info changed.
     const wax = {
-      getDAOInfo: jest.fn(() => {
-        loads += 1
-        if (loads <= 3) setMockState('wax', { selectedDacInfo: { custodianBudget: 3000 + loads } })
-      }),
+      getDAOInfo: jest.fn(() =>
+        setMockState('wax', { selectedDacInfo: { custodianBudget: 3000 } })
+      ),
     }
     mockStore({
       state: { wax: { selectedDacId: 'kavian', selectedDacInfo: null } },
@@ -226,27 +225,28 @@ describe('PlanetaryCustodianBudget', () => {
 
     renderSyndicates(<PlanetaryCustodianBudget />)
 
-    expect(wax.getDAOInfo).toHaveBeenCalledTimes(4)
+    expect(wax.getDAOInfo).toHaveBeenCalledTimes(1)
     expect(wax.getDAOInfo).toHaveBeenCalledWith('kavian')
-    expect(screen.getByText('3003')).toBeInTheDocument()
+    expect(screen.getByText('3000')).toBeInTheDocument()
+
+    updateMockState('wax', { selectedDacId: 'magor' })
+
+    expect(wax.getDAOInfo).toHaveBeenCalledTimes(2)
+    expect(wax.getDAOInfo).toHaveBeenLastCalledWith('magor')
   })
 })
 
 describe('PlanetaryVotePowerReceived', () => {
-  it('shows 0: it reads wax.selectedDacCandidates, which nothing fills', () => {
-    mockStore({ state: { wax: { selectedDacCandidates: null } } })
+  it("shows the candidate's total vote power", () => {
+    renderSyndicates(<PlanetaryVotePowerReceived votePower={1234} />)
+
+    expect(screen.getByText('1,234')).toBeInTheDocument()
+  })
+
+  it('shows 0 without one (before, it always did: it read a list nothing filled)', () => {
     renderSyndicates(<PlanetaryVotePowerReceived />)
 
     expect(screen.getByText('0')).toBeInTheDocument()
-  })
-
-  it("would show the wallet's received vote power from that list", () => {
-    mockStore({
-      state: { wax: { selectedDacCandidates: [{ account: 'voter.wam', votePower: 1234 }] } },
-    })
-    renderSyndicates(<PlanetaryVotePowerReceived />)
-
-    expect(screen.getByText('1,234')).toBeInTheDocument()
   })
 })
 
@@ -390,7 +390,7 @@ describe('components that show the selected DAO', () => {
     ['SyndicateView', 'useDaoDetails', SyndicateView, 'magor'],
     ['SyndicateView', 'useWalletDaoDetails', SyndicateView, forMagor],
     ['ProposalsTableVirtualised', 'useMsigsProposals', ProposalsTableVirtualised, 'magor'],
-  ])('%s reads %s for wax.selectedDacId', (_, hook, Component, args) => {
+  ])('%s reads %s for the selected planet', (_, hook, Component, args) => {
     renderSyndicates(<Component />)
 
     expect(graphqlHooks[hook as keyof typeof graphqlHooks]).toHaveBeenCalledWith(args)

@@ -14,20 +14,18 @@ import {
   Flex,
 } from '@chakra-ui/react'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { motion } from 'framer-motion'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { DaoDetailsResponse } from 'graphql/types'
 import { useModalStore } from 'shared/store/modalStore'
 import { Colors } from 'shared/util/colors'
 import { PlanetIcon } from 'shared/util/icons'
-import { useAppState } from 'store'
 
 const AnimatedBox = motion(Box)
 
 const NotEnoughTokensToVoteModal = () => {
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   const secondaryModals = useModalStore((state) => state.secondaryModals)
   const setSecondaryModalActive = useModalStore((state) => state.setSecondaryModalActive)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)

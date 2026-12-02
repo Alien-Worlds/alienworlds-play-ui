@@ -2,20 +2,18 @@ import { useEffect, VFC } from 'react'
 
 import { WaxIcon } from '@alien-worlds/icons'
 import { Box, Flex, HStack, VStack, Text } from '@chakra-ui/react'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { Colors } from 'shared/util/colors'
-import { useActions, useAppState } from 'store'
 
 export const PlanetaryCustodianBudget: VFC = () => {
-  const {
-    wax: { selectedDacInfo, selectedDacId },
-  } = useAppState()
-  const {
-    wax: { getDAOInfo },
-  } = useActions()
+  const selectedDacInfo = useSyndicatesStore((state) => state.selectedDacInfo)
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const getDAOInfo = useSyndicatesStore((state) => state.getDAOInfo)
 
+  // Per DAO. Each load stores a new object, so depending on it too would load forever.
   useEffect(() => {
     getDAOInfo(selectedDacId)
-  }, [selectedDacInfo, selectedDacId])
+  }, [selectedDacId])
 
   return (
     <HStack pl={2} w="100%" display="flex" alignItems="flex-start" justifyContent="start">

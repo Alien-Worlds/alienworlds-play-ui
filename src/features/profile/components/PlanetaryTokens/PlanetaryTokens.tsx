@@ -3,6 +3,7 @@ import { GlossaryInfoIcon } from 'features/glossary/components/GlossaryInfoIcon/
 import { TooltipLocations } from 'features/glossary/utils/glossaryConst'
 import { getPlanetGradient } from 'features/mining/utils/planet'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { useUserDaoBalances } from 'graphql/hooks/useUserDaoBalances'
 import { useWalletDaoDetails } from 'graphql/hooks/useWalletDaoDetails'
 import { DaoWalletDetailsResponse, UserBalancesResponse } from 'graphql/types'
@@ -12,14 +13,11 @@ import { Colors } from 'shared/util/colors'
 import { convertPlanetIdToName } from 'shared/util/helpers'
 import { PlanetIcon, PlanetIconRGB } from 'shared/util/icons'
 import { formatNumber } from 'shared/util/numbers'
-import { useAppState } from 'store'
 import { PlanetBalanceType } from 'store/wax/types'
 import { v4 } from 'uuid'
 
 export const PlanetaryTokens = () => {
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   const walletId = useSessionStore((state) => state.walletId)
   const {
     walletDaoDetails,

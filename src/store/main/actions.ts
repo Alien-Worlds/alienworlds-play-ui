@@ -3,8 +3,7 @@ import SessionKit, { Session } from '@wharfkit/session'
 import { WalletPluginAnchor } from '@wharfkit/wallet-plugin-anchor'
 import { WalletPluginCloudWallet } from '@wharfkit/wallet-plugin-cloudwallet'
 import { WalletPluginWombat } from '@wharfkit/wallet-plugin-wombat'
-import { ProposalsSortBy } from 'features/syndicates/types/governanceTypes'
-import { filter, find, get } from 'lodash'
+import { find, get } from 'lodash'
 import { DateTime, Duration } from 'luxon'
 import { catchError, parallel, pipe, wait, filter as overmindFilter, waitUntil } from 'overmind'
 import { router } from 'routes'
@@ -15,7 +14,7 @@ import { useSessionStore } from 'shared/store/sessionStore'
 import { registerSyncScheduler } from 'shared/store/syncScheduler'
 import { collectEvent } from 'shared/util/analytics'
 import { config } from 'shared/util/config'
-import { padZero, isValidDacId, getUserRankInfo, sessionKitWallets } from 'shared/util/helpers'
+import { padZero, getUserRankInfo, sessionKitWallets } from 'shared/util/helpers'
 import { isMissionsRelatedPage } from 'shared/util/router'
 import { toastErrorMessage, toastMessage } from 'shared/util/toast'
 import {
@@ -26,12 +25,7 @@ import {
   initializeOrReloadMiningLand,
   initializeOrReloadTagAndAvatar,
 } from 'store/atomic/actions'
-import {
-  filterAndSortProposals,
-  initializeOrReloadTerms,
-  initializeOrReloadResources,
-  initializeOrReloadRefundsInProgress,
-} from 'store/wax/actions'
+import { initializeOrReloadTerms, initializeOrReloadResources } from 'store/wax/actions'
 
 import {
   executeAfter,
@@ -536,288 +530,6 @@ export const showHomePage = pipe(
     console.error(error)
   })
 )
-export const showGovernancePage = pipe(
-  ({ state }: Context) => {
-    useModalStore.getState().toggleMainDrawer(false)
-    collectEvent({
-      name: Constants.GA_PAGE_VISIT,
-      fields: {
-        location: PagePath.GovernanceSelect,
-
-        planet: state.wax.selectedDacId,
-      },
-    })
-  },
-
-  catchError((_: Context, error) => {
-    console.error(error)
-  })
-)
-
-export const showGovernanceDetailsPage = pipe(
-  ({ state, actions }: Context, id: string) => {
-    const { navigate } = router
-    useModalStore.getState().toggleMainDrawer(false)
-
-    if (isValidDacId(id)) {
-      state.wax.selectedDacId = id
-    } else {
-      navigate(PagePath.GovernanceSelect)
-      actions.main.showGovernancePage()
-    }
-    collectEvent({
-      name: Constants.GA_PAGE_VISIT,
-      fields: {
-        location: PagePath.GovernanceDetails,
-
-        planet: state.wax.selectedDacId,
-        stakedTokens: state.wax.userStakedDAOTokens,
-      },
-    })
-    return id
-  },
-
-  ({ actions }: Context) => {
-    const newFilter = {
-      sortBy: ProposalsSortBy.ID,
-      reversed: true,
-    }
-    actions.wax.setProposalsFilter(newFilter)
-  },
-  catchError((_: Context, error) => {
-    console.error(error)
-  })
-)
-export const showGovernanceDaoSelect = pipe(
-  ({ state, actions }: Context, id: string) => {
-    const { navigate } = router
-    useModalStore.getState().toggleMainDrawer(false)
-    if (isValidDacId(id)) {
-      state.wax.selectedDacId = id
-    } else {
-      navigate(PagePath.DAOSelect)
-      actions.main.showGovernancePage()
-    }
-    collectEvent({
-      name: Constants.GA_PAGE_VISIT,
-      fields: {
-        location: PagePath.GovernanceDetails,
-
-        planet: state.wax.selectedDacId,
-        stakedTokens: state.wax.userStakedDAOTokens,
-      },
-    })
-    return id
-  },
-
-  ({ actions }: Context) => {
-    const newFilter = {
-      sortBy: ProposalsSortBy.ID,
-      reversed: true,
-    }
-    actions.wax.setProposalsFilter(newFilter)
-  },
-  catchError((_: Context, error) => {
-    console.error(error)
-  })
-)
-
-export const showGovernanceCandidatesPage = pipe(
-  ({ state, actions }: Context, { id }: { id: string }) => {
-    useModalStore.getState().toggleMainDrawer(false)
-    const { navigate } = router
-    if (isValidDacId(id)) {
-      state.wax.selectedDacId = id
-    } else {
-      navigate(PagePath.GovernanceSelect)
-      actions.main.showGovernancePage()
-    }
-    collectEvent({
-      name: Constants.GA_PAGE_VISIT,
-      fields: {
-        location: PagePath.GovernanceCandidates,
-
-        planet: state.wax.selectedDacId,
-        stakedTokens: state.wax.userStakedDAOTokens,
-      },
-    })
-    return id
-  },
-
-  ({ actions }: Context) => {
-    const newFilter = {
-      sortBy: ProposalsSortBy.ID,
-      reversed: true,
-    }
-    actions.wax.setProposalsFilter(newFilter)
-  },
-  catchError((_: Context, error) => {
-    console.error(error)
-  })
-)
-
-export const showGovernanceBecomeCandidatePage = pipe(({ state, actions }: Context, id: string) => {
-  const { navigate } = router
-  useModalStore.getState().toggleMainDrawer(false)
-  if (isValidDacId(id)) {
-    state.wax.selectedDacId = id
-  } else {
-    navigate(PagePath.GovernanceSelect)
-    actions.main.showGovernancePage()
-  }
-  collectEvent({
-    name: Constants.GA_PAGE_VISIT,
-    fields: {
-      location: PagePath.GovernanceBecomeCandidate,
-
-      planet: state.wax.selectedDacId,
-      stakedTokens: state.wax.userStakedDAOTokens,
-    },
-  })
-  return id
-})
-
-export const showGovernanceManageCandidacyPage = pipe(
-  ({ state, actions }: Context, id: string) => {
-    const { navigate } = router
-    useModalStore.getState().toggleMainDrawer(false)
-    if (isValidDacId(id)) {
-      state.wax.selectedDacId = id
-    } else {
-      navigate(PagePath.GovernanceSelect)
-      actions.main.showGovernancePage()
-    }
-    collectEvent({
-      name: Constants.GA_PAGE_VISIT,
-      fields: {
-        location: PagePath.GovernanceManageCandidacy,
-
-        planet: state.wax.selectedDacId,
-        stakedTokens: state.wax.userStakedDAOTokens,
-      },
-    })
-    return id
-  },
-
-  waitUntil((state: any) => state.wax.selectedDacCandidates?.length > 0)
-  // TODO
-  // ({ state }: Context) => {
-  //   const { navigate } = router
-  //   if (
-  //     state.wax.dacUserStatus !== DACUserStatusType.CANDIDATE &&
-  //     state.wax.dacUserStatus !== DACUserStatusType.CUSTODIAN
-  //   ) {
-  //     navigate(generatePath(PagePath.GovernanceDetails, { planetId: state.wax.selectedDacId }))
-  //   }
-  // },
-)
-
-export const showGovernanceMemberTerms = pipe(({ state, actions }: Context, id: string) => {
-  const { navigate } = router
-  useModalStore.getState().toggleMainDrawer(false)
-  if (isValidDacId(id)) {
-    state.wax.selectedDacId = id
-  } else {
-    navigate(PagePath.GovernanceSelect)
-    actions.main.showGovernancePage()
-  }
-  collectEvent({
-    name: Constants.GA_PAGE_VISIT,
-    fields: {
-      location: PagePath.GovernanceMemberTerms,
-
-      planet: state.wax.selectedDacId,
-      stakedTokens: state.wax.userStakedDAOTokens,
-    },
-  })
-  return id
-})
-
-export const showGovernanceSignCandidateVotePage = pipe(
-  ({ state, actions }: Context, payload: { id: string; walletId: string }) => {
-    const { id, walletId } = payload
-    const { navigate } = router
-    useModalStore.getState().toggleMainDrawer(false)
-    if (isValidDacId(id)) {
-      state.wax.selectedDacId = id
-      state.wax.selectedDacCandidateWalletId = walletId
-    } else {
-      navigate(PagePath.GovernanceSelect)
-      actions.main.showGovernancePage()
-    }
-    collectEvent({
-      name: Constants.GA_PAGE_VISIT,
-      fields: {
-        location: PagePath.GovernanceSignCandidateVote,
-
-        planet: state.wax.selectedDacId,
-        stakedTokens: state.wax.userStakedDAOTokens,
-      },
-    })
-    return id
-  },
-
-  ({ state }: Context) => {
-    const candProposals = filter(
-      state.wax.dacCustodianProposals,
-      (proposal) => proposal.proposer === state.wax.selectedDacCandidateWalletId
-    )
-    state.wax.filterredAndSortedProposals = candProposals
-  },
-  ({ actions }: Context) => {
-    const newFilter = {
-      sortBy: ProposalsSortBy.ID,
-      reversed: true,
-    }
-    actions.wax.setProposalsFilter(newFilter)
-  },
-  catchError((_: Context, error) => {
-    console.error(error)
-  })
-)
-
-export const showGovernanceCustodianDashboard = pipe(
-  ({ state, actions }: Context, id: string) => {
-    const { navigate } = router
-    useModalStore.getState().toggleMainDrawer(false)
-    if (isValidDacId(id)) {
-      state.wax.selectedDacId = id
-    } else {
-      navigate(PagePath.GovernanceSelect)
-      actions.main.showGovernancePage()
-    }
-    collectEvent({
-      name: Constants.GA_PAGE_VISIT,
-      fields: {
-        location: PagePath.GovernanceCustodianDashboard,
-
-        planet: state.wax.selectedDacId,
-        stakedTokens: state.wax.userStakedDAOTokens,
-      },
-    })
-    return id
-  },
-
-  waitUntil((state: any) => state.wax.selectedDacCustodians?.length > 0),
-  // TODO
-  // ({ state }: Context) => {
-  //   const { navigate } = router
-  //   if (state.wax.dacUserStatus !== DACUserStatusType.CUSTODIAN) {
-  //     navigate(generatePath(PagePath.GovernanceDetails, { planetId: state.wax.selectedDacId }))
-  //   }
-  // },
-  ({ actions }: Context) => {
-    const newFilter = {
-      sortBy: ProposalsSortBy.ID,
-      reversed: true,
-    }
-    actions.wax.setProposalsFilter(newFilter)
-  },
-  catchError((_: Context, error) => {
-    console.error(error)
-  })
-)
-
 export const showErrorPage = pipe(
   async (_: Context) => {
     useModalStore.getState().toggleMainDrawer(false)
@@ -865,13 +577,7 @@ export const updateWorld = parallel(
     initializeOrReloadAssets,
     initializeOrReloadTagAndAvatar
   ),
-  parallel(
-    filterAndSortAssets,
-    setMineDelay,
-    initializeOrReloadTerms,
-    initializeOrReloadRefundsInProgress
-  ),
-  parallel(initializeOrReloadResources, filterAndSortProposals)
+  parallel(filterAndSortAssets, setMineDelay, initializeOrReloadTerms, initializeOrReloadResources)
 )
 
 export const onInitializeOvermind = async ({ effects, actions, state }: Context) => {
@@ -900,26 +606,6 @@ export const onInitializeOvermind = async ({ effects, actions, state }: Context)
       state.main.runtimeInSeconds += 1
 
       actions.main.updateWorld()
-
-      if (state.main.autoExpireSigningDACTerms === 0) {
-        state.main.autoExpireSigningDACTerms = null
-        state.main.isSigningDACTerms = false
-      }
-
-      if (state.main.autoExpireSigningDACTerms > 0) {
-        const newValue = state.main.autoExpireSigningDACTerms - 1
-        state.main.autoExpireSigningDACTerms = newValue
-      }
-
-      if (state.main.autoExpireVoteDACCandidates === 0) {
-        state.main.autoExpireVoteDACCandidates = null
-        actions.wax.resetActionProgressState()
-      }
-
-      if (state.main.autoExpireVoteDACCandidates > 0) {
-        const newValue = state.main.autoExpireVoteDACCandidates - 1
-        state.main.autoExpireVoteDACCandidates = newValue
-      }
     },
   })
 }

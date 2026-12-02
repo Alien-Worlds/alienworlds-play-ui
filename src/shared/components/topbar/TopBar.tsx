@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { AlienWorldsIcon, CrossIcon, MainMenuIcon2 } from '@alien-worlds/icons'
 import { Box, Flex, IconButton, HStack, Spacer, Text, VStack, Image } from '@chakra-ui/react'
 import { useGlossaryStore } from 'features/glossary/store/glossaryStore'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { map } from 'lodash'
 import { useLocation } from 'react-router-dom'
 import { BalanceTlmTop } from 'shared/components/topbar/BalanceTlmTop'
@@ -20,17 +21,12 @@ import { getDrawerTabs, getTopbarLogo } from 'shared/util/helpers'
 import { useScreenSize } from 'shared/util/hooks'
 import { MainDrawerTabIcon } from 'shared/util/icons'
 import { isSyndicatesRelatedPage } from 'shared/util/router'
-import { useActions, useAppState } from 'store'
 
 import { Constants } from '../../util/constants'
 
 const MenuToggler = ({ controls, tabs }) => {
-  const {
-    wax: { selectedDrawerView },
-  } = useAppState()
-  const {
-    wax: { setSelectedDrawerView },
-  } = useActions()
+  const selectedDrawerView = useModalStore((state) => state.selectedDrawerView)
+  const setSelectedDrawerView = useModalStore((state) => state.setSelectedDrawerView)
 
   return (
     <IconButton
@@ -69,13 +65,11 @@ const MenuToggler = ({ controls, tabs }) => {
 }
 
 const TopBar = () => {
-  const {
-    wax: { setIsSyndicatesSidebarOpen, setSelectedDrawerView },
-  } = useActions()
+  const setIsSyndicatesSidebarOpen = useSyndicatesStore((state) => state.setIsSyndicatesSidebarOpen)
+  const setSelectedDrawerView = useModalStore((state) => state.setSelectedDrawerView)
   const toggleCompactSidebar = useModalStore((state) => state.toggleCompactSidebar)
-  const {
-    wax: { selectedDrawerView, isSyndicatesSidebarOpen },
-  } = useAppState()
+  const selectedDrawerView = useModalStore((state) => state.selectedDrawerView)
+  const isSyndicatesSidebarOpen = useSyndicatesStore((state) => state.isSyndicatesSidebarOpen)
   const isOutPostModalsActive = useModalStore((state) => state.isOutPostModalsActive)
   const ownedLandsAssets = useAssetsStore((state) => state.ownedLandsAssets)
   const walletId = useSessionStore((state) => state.walletId)

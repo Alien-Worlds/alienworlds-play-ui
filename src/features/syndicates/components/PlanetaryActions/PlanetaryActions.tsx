@@ -15,6 +15,7 @@ import { Button } from '@alien-worlds/uikit'
 import { VStack, Box, Text, Flex } from '@chakra-ui/react'
 import { IAsset } from 'atomicassets/build/API/Explorer/Objects'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { useWalletDetails } from 'graphql/hooks/useWalletDetails'
 import { DaoDetailsResponse, WalletDetailsResponse } from 'graphql/types'
 import { capitalize, get, lowerCase } from 'lodash'
@@ -31,7 +32,6 @@ import {
   claimLandownerCommissions,
   claimMiningRewards,
 } from 'shared/wax/claims'
-import { useActions } from 'store'
 import { PagePath } from 'store/main/types'
 
 export const VisitPlanetBtn = ({ selectedDac }: { selectedDac: DaoDetailsResponse }) => {
@@ -125,9 +125,7 @@ export const ConvertTokenBtn = ({ selectedDac }: { selectedDac: DaoDetailsRespon
 }
 
 export const SignMemberTermsBtn = ({ selectedDacId }: { selectedDacId: string }) => {
-  const {
-    wax: { signPlanetMemberTerms },
-  } = useActions()
+  const signPlanetMemberTerms = useSyndicatesStore((state) => state.signPlanetMemberTerms)
   const isDemoUser = useSessionStore((state) => state.isDemoUser)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)
   const { isNotDesktop } = useScreenSize()

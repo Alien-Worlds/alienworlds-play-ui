@@ -7,6 +7,7 @@ import { useAccountCenter, useConnectWallet, useSetChain, useWallets } from '@we
 import { useMissionsStore } from 'features/missions/store/missionsStore'
 import { MissionType } from 'features/missions/types/missionsTypes'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { DaoDetailsResponse } from 'graphql/types'
@@ -18,7 +19,6 @@ import { useSessionStore } from 'shared/store/sessionStore'
 import { config } from 'shared/util/config'
 import { dacList } from 'shared/util/helpers'
 import { isMissionsRelatedPage } from 'shared/util/router'
-import { useAppState } from 'store'
 import { PagePath } from 'store/main/types'
 
 const MotionBox = motion(Box)
@@ -99,9 +99,7 @@ const BackgroundImage: VFC = () => {
   const [{ connectedChain }] = useSetChain()
   const updateAccountCenter = useAccountCenter()
   const [{ wallet }, connect] = useConnectWallet()
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   // Only the type: the selected mission is refreshed every second on its pages.
   const selectedMissionType = useMissionsStore(
     (state) => state.selectedMission?.attributes.missionType

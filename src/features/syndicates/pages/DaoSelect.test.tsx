@@ -38,6 +38,10 @@ jest.mock(
   () => jest.requireActual('features/syndicates/testUtils/mocks').planetImageMock
 )
 jest.mock('shared/util/analytics', () => ({ collectEvent: jest.fn() }))
+jest.mock(
+  'shared/util/config',
+  () => jest.requireActual('features/syndicates/testUtils/mocks').configMock
+)
 
 const mockCollectEvent = collectEvent as jest.Mock
 
@@ -46,10 +50,9 @@ const setup = (selectedDacId = 'kavian') => {
     setSelectedDacId: jest.fn((id: string) => setMockState('wax', { selectedDacId: id })),
     getDAOInfo: jest.fn(),
   }
-  const main = { showGovernanceDaoSelect: jest.fn() }
-  mockStore({ state: { wax: { selectedDacId } }, actions: { wax, main } })
+  mockStore({ state: { wax: { selectedDacId } }, actions: { wax } })
   renderSyndicates(<DaoSelect />, { at: `/dao/${selectedDacId}`, path: '/dao/:planetId' })
-  return { ...wax, ...main }
+  return { ...wax }
 }
 
 // Both layouts' buttons render under jsdom: union (desktop, mobile), then syndicate (mobile,
@@ -66,9 +69,13 @@ beforeEach(() => {
 
 describe('DaoSelect', () => {
   it('reports the visit for the planet in the URL', () => {
-    const { showGovernanceDaoSelect } = setup()
+    setup()
 
-    expect(showGovernanceDaoSelect).toHaveBeenCalledWith('kavian')
+    // Reported as the details page, as it always was.
+    expect(mockCollectEvent).toHaveBeenCalledWith({
+      name: 'page_visit',
+      fields: { location: '/syndicates/:planetId', planet: 'kavian' },
+    })
   })
 
   it('loads the selected planet and its union', () => {
@@ -105,6 +112,8 @@ describe('DaoSelect', () => {
 
   it("exploring the syndicate only navigates: it doesn't select it or load its DAO info", () => {
     const { setSelectedDacId, getDAOInfo } = setup()
+    // The visit on mount selects the planet in the URL.
+    setSelectedDacId.mockClear()
 
     fireEvent.click(exploreButtons()[2])
 

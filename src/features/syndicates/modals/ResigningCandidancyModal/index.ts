@@ -1,1 +1,0 @@
-export { ResigningCandidancyModal } from './ResigningCandidancyModal'

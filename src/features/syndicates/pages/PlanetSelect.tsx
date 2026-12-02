@@ -6,6 +6,8 @@ import { Box, Flex, Heading, Text } from '@chakra-ui/react'
 import { GlossaryInfoIcon } from 'features/glossary/components/GlossaryInfoIcon/GlossaryInfoIcon'
 import { TooltipLocations } from 'features/glossary/utils/glossaryConst'
 import { PlanetImage } from 'features/mining/components/PlanetLand/Components/PlanetImage'
+import { useGovernancePageVisit } from 'features/syndicates/hooks/useGovernancePageVisit'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { useWalletDaoDetails } from 'graphql/hooks/useWalletDaoDetails'
@@ -19,7 +21,6 @@ import { Colors } from 'shared/util/colors'
 import { config } from 'shared/util/config'
 import { convertPlanetIdToName } from 'shared/util/helpers'
 import { useScreenSize } from 'shared/util/hooks'
-import { useAppState, useActions } from 'store'
 import { PagePath } from 'store/main/types'
 import { DACUserStatusType } from 'store/wax/types'
 import { v4 as uuidv4 } from 'uuid'
@@ -30,15 +31,10 @@ export type CarouselSlideType = {
 
 export const PlanetSelect = memo(() => {
   const { isMobile } = useScreenSize()
-  const {
-    main: { showGovernancePage },
-
-    wax: { setSelectedDacId, setIsSyndicatesSidebarOpen },
-  } = useActions()
+  const setSelectedDacId = useSyndicatesStore((state) => state.setSelectedDacId)
+  const setIsSyndicatesSidebarOpen = useSyndicatesStore((state) => state.setIsSyndicatesSidebarOpen)
   const [currentSlide, setCurrentSlide] = useState(0)
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   const walletId = useSessionStore((state) => state.walletId)
   const { isDesktop } = useScreenSize()
 
@@ -60,9 +56,10 @@ export const PlanetSelect = memo(() => {
   const navigate = useNavigate()
   useEffect(() => {
     setSelectedDacId('naron')
-    showGovernancePage()
     setIsSyndicatesSidebarOpen(false)
   }, [])
+  // After the effect above, so the visit reports Naron.
+  useGovernancePageVisit(PagePath.GovernanceSelect)
 
   const slides: CarouselSlideType[] = []
 

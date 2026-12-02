@@ -6,6 +6,8 @@ import { Box, Flex, HStack, VStack, Text, Textarea, css } from '@chakra-ui/react
 import { useLevelNftRewards } from 'features/outpost/hooks/queries/useLevelNftRewards'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
 import { MemberTermsStatusBadge } from 'features/syndicates/components/MemberTermsStatusBadge/MemberTermsStatusBadge'
+import { useGovernancePageVisit } from 'features/syndicates/hooks/useGovernancePageVisit'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { CandidacyProposalType } from 'features/syndicates/types/governanceTypes'
 import { Formik } from 'formik'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
@@ -19,13 +21,15 @@ import { Colors } from 'shared/util/colors'
 import { useScreenSize } from 'shared/util/hooks'
 import { getLevelVariant, maleHumanAvatar } from 'shared/util/nft'
 import { formatNumber } from 'shared/util/numbers'
-import { useActions, useAppState } from 'store'
+import { useAppState } from 'store'
+import { PagePath } from 'store/main/types'
 import { DACUserStatusType } from 'store/wax/types'
 
 import { Constants } from '../../../shared/util/constants'
 export const ManageCandidacy = () => {
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   const {
-    wax: { selectedDacId, currentTag },
+    wax: { currentTag },
   } = useAppState()
   const walletId = useSessionStore((state) => state.walletId)
   const player = useSessionStore((state) => state.player)
@@ -41,10 +45,9 @@ export const ManageCandidacy = () => {
     dacId: selectedDacId,
     walletId,
   })
-  const {
-    wax: { updateCandidate, activateNewCandidate, updateCandidancyProposal },
-    main: { showGovernanceManageCandidacyPage },
-  } = useActions()
+  const updateCandidate = useSyndicatesStore((state) => state.updateCandidate)
+  const activateNewCandidate = useSyndicatesStore((state) => state.activateNewCandidate)
+  const updateCandidancyProposal = useSyndicatesStore((state) => state.updateCandidancyProposal)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)
   const setSecondaryModalActive = useModalStore((state) => state.setSecondaryModalActive)
   const { currentLevelReward } = useLevelNftRewards()
@@ -57,9 +60,7 @@ export const ManageCandidacy = () => {
   const { isMobile } = useScreenSize()
   const { planetId } = useParams()
 
-  useEffect(() => {
-    showGovernanceManageCandidacyPage(planetId)
-  }, [])
+  useGovernancePageVisit(PagePath.GovernanceManageCandidacy, planetId)
 
   const validateField = (field: string, value: string) => {
     let status: string

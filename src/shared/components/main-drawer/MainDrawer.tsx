@@ -26,16 +26,13 @@ import { pageTransition } from 'shared/util/animations'
 import { Colors } from 'shared/util/colors'
 import { config } from 'shared/util/config'
 import { useScreenSize } from 'shared/util/hooks'
-import { useAppState } from 'store'
 
 import { Constants } from '../../util/constants'
 
 export const MainDrawer: VFC = () => {
   const isMainDrawerOpen = useModalStore((state) => state.isMainDrawerOpen)
   const toggleMainDrawer = useModalStore((state) => state.toggleMainDrawer)
-  const {
-    wax: { selectedDrawerView },
-  } = useAppState()
+  const selectedDrawerView = useModalStore((state) => state.selectedDrawerView)
   const isDemoUser = useSessionStore((state) => state.isDemoUser)
 
   const { isMobile } = useScreenSize()
