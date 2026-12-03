@@ -1,0 +1,2363 @@
+{
+  "data": [
+    {
+      "id": 7,
+      "attributes": {
+        "url": "https://waxmissioncontrol.io/",
+        "description": "Mission Control is a community-built expansion to the Alien Worlds Metaverse. Here you can put your Alien Worlds NFTs to good use. Mission Control offers a weekly prize pool, games, tools, lore, and more.",
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": "2023-01-02",
+        "video": null,
+        "createdAt": "2024-03-06T20:23:17.630Z",
+        "updatedAt": "2026-11-06T21:54:23.545Z",
+        "publishedAt": "2024-03-06T20:23:40.868Z",
+        "creator": "Mission Control",
+        "title": "Mission Control",
+        "creatorUrl": "https://waxmissioncontrol.io/",
+        "sashlabel": null,
+        "sortOrder": 1,
+        "isAlienWorldsApp": null,
+        "image": {
+          "data": {
+            "id": 1890,
+            "attributes": {
+              "name": "image_2024-08-12_13-26-53.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 200,
+              "height": 200,
+              "formats": {
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_image_2024_08_12_13_26_53_a62d9e9cb4.png",
+                  "hash": "thumbnail_image_2024_08_12_13_26_53_a62d9e9cb4",
+                  "mime": "image/png",
+                  "name": "thumbnail_image_2024-08-12_13-26-53.png",
+                  "path": null,
+                  "size": 10.47,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "image_2024_08_12_13_26_53_a62d9e9cb4",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 2.55,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/image_2024_08_12_13_26_53_a62d9e9cb4.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-08-12T14:34:51.682Z",
+              "updatedAt": "2024-08-12T14:34:51.682Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": {
+          "id": 5783,
+          "label": "Play Now",
+          "url": "https://waxmissioncontrol.io/",
+          "style": "primary",
+          "trackingID": null
+        },
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "attributes": {
+        "url": "https://kavian.world/",
+        "description": "Visit one of the six planets, build gigantic structures, partake in PvP battles, and compete with other Explorers. Build, explore, and slash your way to the top! ",
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": "2019-04-16",
+        "video": null,
+        "createdAt": "2024-04-16T15:00:31.575Z",
+        "updatedAt": "2024-12-11T15:34:54.632Z",
+        "publishedAt": "2024-04-16T15:00:58.589Z",
+        "creator": "Kavian Syndicate DAO",
+        "title": "Kavian.World",
+        "creatorUrl": "https://kavian.world/",
+        "sashlabel": null,
+        "sortOrder": 10,
+        "isAlienWorldsApp": null,
+        "image": {
+          "data": {
+            "id": 1913,
+            "attributes": {
+              "name": "kavian2.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 560,
+              "height": 560,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_kavian2_d06aa1e83c.png",
+                  "hash": "tiny_kavian2_d06aa1e83c",
+                  "mime": "image/png",
+                  "name": "tiny_kavian2.png",
+                  "path": null,
+                  "size": 153.71,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_kavian2_d06aa1e83c.png",
+                  "hash": "small_kavian2_d06aa1e83c",
+                  "mime": "image/png",
+                  "name": "small_kavian2.png",
+                  "path": null,
+                  "size": 321,
+                  "width": 500,
+                  "height": 500
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_kavian2_d06aa1e83c.png",
+                  "hash": "thumbnail_kavian2_d06aa1e83c",
+                  "mime": "image/png",
+                  "name": "thumbnail_kavian2.png",
+                  "path": null,
+                  "size": 51.51,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "kavian2_d06aa1e83c",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 51.76,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/kavian2_d06aa1e83c.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-08-20T13:35:20.345Z",
+              "updatedAt": "2024-08-20T13:35:20.345Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": {
+          "id": 5780,
+          "label": "Play Now",
+          "url": null,
+          "style": "primary",
+          "trackingID": null
+        },
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "attributes": {
+        "url": "https://alienavatars.io/",
+        "description": "Platform for creating, sharing, and earning from custom avatar designs on the WAX blockchain. NFT Packs, staking mechanic, and personalized avatar NFT templates.",
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": "2023-02-01",
+        "video": null,
+        "createdAt": "2024-05-08T08:08:49.950Z",
+        "updatedAt": "2024-12-11T15:32:11.107Z",
+        "publishedAt": "2024-05-08T08:09:37.576Z",
+        "creator": "Boid.com",
+        "title": "Alien Avatars",
+        "creatorUrl": "https://alienavatars.io/",
+        "sashlabel": null,
+        "sortOrder": 50,
+        "isAlienWorldsApp": null,
+        "image": {
+          "data": {
+            "id": 1899,
+            "attributes": {
+              "name": "Alien Avatars.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 560,
+              "height": 560,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_Alien_Avatars_9fca152f2f.png",
+                  "hash": "tiny_Alien_Avatars_9fca152f2f",
+                  "mime": "image/png",
+                  "name": "tiny_Alien Avatars.png",
+                  "path": null,
+                  "size": 34.13,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_Alien_Avatars_9fca152f2f.png",
+                  "hash": "small_Alien_Avatars_9fca152f2f",
+                  "mime": "image/png",
+                  "name": "small_Alien Avatars.png",
+                  "path": null,
+                  "size": 81.66,
+                  "width": 500,
+                  "height": 500
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_Alien_Avatars_9fca152f2f.png",
+                  "hash": "thumbnail_Alien_Avatars_9fca152f2f",
+                  "mime": "image/png",
+                  "name": "thumbnail_Alien Avatars.png",
+                  "path": null,
+                  "size": 12.31,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "Alien_Avatars_9fca152f2f",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 16.6,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/Alien_Avatars_9fca152f2f.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-08-16T12:31:00.042Z",
+              "updatedAt": "2024-08-16T12:31:32.052Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": {
+          "id": 5784,
+          "label": "Play Now",
+          "url": null,
+          "style": "primary",
+          "trackingID": null
+        },
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            },
+            {
+              "id": 3,
+              "attributes": {
+                "name": "Tools",
+                "description": null,
+                "createdAt": "2024-11-22T18:12:55.492Z",
+                "updatedAt": "2024-12-12T13:34:48.927Z",
+                "publishedAt": "2024-11-22T18:12:57.082Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "attributes": {
+        "url": "https://battlefleet.mercuryforge.io",
+        "description": "Embark on an epic cosmic odyssey in Battle Fleet Armageddon, the definitive space shooter adventure! Lead your fleet, engage in dynamic cosmic skirmishes, and dominate the expanses of space in this exhilarating interstellar conquest. Explore premium ship unlocks tied to Alien Worlds NFT ownership and roll for exclusive ships using WAX for an enhanced gaming experience!",
+        "platform": "App Store & Google Play",
+        "version": null,
+        "releaseDate": "2023-02-01",
+        "video": null,
+        "createdAt": "2024-05-08T08:12:34.262Z",
+        "updatedAt": "2024-12-11T15:33:48.775Z",
+        "publishedAt": "2024-05-08T08:12:35.890Z",
+        "creator": "Mercury Forge",
+        "title": "Battlefleet Armageddon",
+        "creatorUrl": "https://battlefleet.mercuryforge.io/",
+        "sashlabel": null,
+        "sortOrder": 20,
+        "isAlienWorldsApp": null,
+        "image": {
+          "data": {
+            "id": 1905,
+            "attributes": {
+              "name": "Battlefleet Armageddon.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 560,
+              "height": 560,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_Battlefleet_Armageddon_5e12e2fc75.png",
+                  "hash": "tiny_Battlefleet_Armageddon_5e12e2fc75",
+                  "mime": "image/png",
+                  "name": "tiny_Battlefleet Armageddon.png",
+                  "path": null,
+                  "size": 144.48,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_Battlefleet_Armageddon_5e12e2fc75.png",
+                  "hash": "small_Battlefleet_Armageddon_5e12e2fc75",
+                  "mime": "image/png",
+                  "name": "small_Battlefleet Armageddon.png",
+                  "path": null,
+                  "size": 338.22,
+                  "width": 500,
+                  "height": 500
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_Battlefleet_Armageddon_5e12e2fc75.png",
+                  "hash": "thumbnail_Battlefleet_Armageddon_5e12e2fc75",
+                  "mime": "image/png",
+                  "name": "thumbnail_Battlefleet Armageddon.png",
+                  "path": null,
+                  "size": 49.49,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "Battlefleet_Armageddon_5e12e2fc75",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 92.13,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/Battlefleet_Armageddon_5e12e2fc75.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-08-16T12:34:04.677Z",
+              "updatedAt": "2024-08-16T12:34:04.677Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": {
+          "id": 5785,
+          "label": "Play Now",
+          "url": null,
+          "style": "primary",
+          "trackingID": null
+        },
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "attributes": {
+        "url": "https://doublecoconut.com/milkywayminer",
+        "description": "Gameplay centers around efficient ore mining, unlocking new mining levels, and planetary exploration. Progress involves selling ore for cash to upgrade mining operations. Key upgrades include; Miners for increased speed and efficiency; Elevators for capacity; Rocket launchers for increased ore storage; and Bosses to maximize miner productivity. Alien Worlds NFTs can be staked to enter weekly competitions.",
+        "platform": "Android Download",
+        "version": null,
+        "releaseDate": "2023-02-01",
+        "video": null,
+        "createdAt": "2024-05-08T08:17:34.123Z",
+        "updatedAt": "2024-12-11T15:35:23.813Z",
+        "publishedAt": "2024-05-08T08:17:35.800Z",
+        "creator": "Double Coconut",
+        "title": "Milky Way Miner",
+        "creatorUrl": "https://doublecoconut.com/milkywayminer",
+        "sashlabel": null,
+        "sortOrder": 19,
+        "isAlienWorldsApp": null,
+        "image": {
+          "data": {
+            "id": 1903,
+            "attributes": {
+              "name": "Milky Way Miner.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 560,
+              "height": 560,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_Milky_Way_Miner_aad85063ef.png",
+                  "hash": "tiny_Milky_Way_Miner_aad85063ef",
+                  "mime": "image/png",
+                  "name": "tiny_Milky Way Miner.png",
+                  "path": null,
+                  "size": 93.6,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_Milky_Way_Miner_aad85063ef.png",
+                  "hash": "small_Milky_Way_Miner_aad85063ef",
+                  "mime": "image/png",
+                  "name": "small_Milky Way Miner.png",
+                  "path": null,
+                  "size": 205.32,
+                  "width": 500,
+                  "height": 500
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_Milky_Way_Miner_aad85063ef.png",
+                  "hash": "thumbnail_Milky_Way_Miner_aad85063ef",
+                  "mime": "image/png",
+                  "name": "thumbnail_Milky Way Miner.png",
+                  "path": null,
+                  "size": 36.58,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "Milky_Way_Miner_aad85063ef",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 52.06,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/Milky_Way_Miner_aad85063ef.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-08-16T12:34:04.256Z",
+              "updatedAt": "2024-08-16T12:34:04.256Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": {
+          "id": 5786,
+          "label": "Download Now",
+          "url": null,
+          "style": "primary",
+          "trackingID": null
+        },
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 13,
+      "attributes": {
+        "url": "https://battledome.live/",
+        "description": "Battledome is a free-for-all card battler set in the Alien Worlds Metaverse. Using Alien Worlds NFTs, Explorers can battle up to 20 players simultaneously as they compete for legendary NFT items and TLM prizes.",
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": "2023-02-01",
+        "video": null,
+        "createdAt": "2024-05-08T08:27:19.564Z",
+        "updatedAt": "2024-12-11T15:33:04.404Z",
+        "publishedAt": "2024-05-08T08:27:20.506Z",
+        "creator": "Restack.ai",
+        "title": "Battledome",
+        "creatorUrl": "https://battledome.live/",
+        "sashlabel": null,
+        "sortOrder": 60,
+        "isAlienWorldsApp": null,
+        "image": {
+          "data": {
+            "id": 1900,
+            "attributes": {
+              "name": "Battledome.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 560,
+              "height": 560,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_Battledome_32aeb0bf14.png",
+                  "hash": "tiny_Battledome_32aeb0bf14",
+                  "mime": "image/png",
+                  "name": "tiny_Battledome.png",
+                  "path": null,
+                  "size": 127.36,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_Battledome_32aeb0bf14.png",
+                  "hash": "small_Battledome_32aeb0bf14",
+                  "mime": "image/png",
+                  "name": "small_Battledome.png",
+                  "path": null,
+                  "size": 297.03,
+                  "width": 500,
+                  "height": 500
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_Battledome_32aeb0bf14.png",
+                  "hash": "thumbnail_Battledome_32aeb0bf14",
+                  "mime": "image/png",
+                  "name": "thumbnail_Battledome.png",
+                  "path": null,
+                  "size": 42.23,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "Battledome_32aeb0bf14",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 84.84,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/Battledome_32aeb0bf14.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-08-16T12:31:00.748Z",
+              "updatedAt": "2024-08-16T12:31:00.748Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": {
+          "id": 5788,
+          "label": "Play Now",
+          "url": null,
+          "style": "primary",
+          "trackingID": null
+        },
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 14,
+      "attributes": {
+        "url": "https://discord.gg/alienworlds",
+        "description": "Alien Helpers prides itself on supporting Alien Worlds players by providing regular mining events for the community. Every player can participate regardless of your tools or experience level. Join the official Alien Worlds Discord today to see the status of the next event and claim your share of the rewards!",
+        "platform": "Discord ",
+        "version": null,
+        "releaseDate": "2023-02-01",
+        "video": null,
+        "createdAt": "2024-06-07T13:33:26.023Z",
+        "updatedAt": "2024-12-11T15:32:49.073Z",
+        "publishedAt": "2024-06-07T13:33:27.303Z",
+        "creator": "AlienHelpers",
+        "title": "AlienHelpers",
+        "creatorUrl": null,
+        "sashlabel": null,
+        "sortOrder": 30,
+        "isAlienWorldsApp": null,
+        "image": {
+          "data": {
+            "id": 1904,
+            "attributes": {
+              "name": "Alien Helpers.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 560,
+              "height": 560,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_Alien_Helpers_e691542a89.png",
+                  "hash": "tiny_Alien_Helpers_e691542a89",
+                  "mime": "image/png",
+                  "name": "tiny_Alien Helpers.png",
+                  "path": null,
+                  "size": 113.42,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_Alien_Helpers_e691542a89.png",
+                  "hash": "small_Alien_Helpers_e691542a89",
+                  "mime": "image/png",
+                  "name": "small_Alien Helpers.png",
+                  "path": null,
+                  "size": 265.6,
+                  "width": 500,
+                  "height": 500
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_Alien_Helpers_e691542a89.png",
+                  "hash": "thumbnail_Alien_Helpers_e691542a89",
+                  "mime": "image/png",
+                  "name": "thumbnail_Alien Helpers.png",
+                  "path": null,
+                  "size": 37.04,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "Alien_Helpers_e691542a89",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 68.81,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/Alien_Helpers_e691542a89.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-08-16T12:34:04.443Z",
+              "updatedAt": "2024-08-16T12:34:04.443Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": {
+          "id": 5789,
+          "label": "Play Now",
+          "url": "https://discord.gg/alienworlds",
+          "style": "primary",
+          "trackingID": null
+        },
+        "categories": {
+          "data": [
+            {
+              "id": 3,
+              "attributes": {
+                "name": "Tools",
+                "description": null,
+                "createdAt": "2024-11-22T18:12:55.492Z",
+                "updatedAt": "2024-12-12T13:34:48.927Z",
+                "publishedAt": "2024-11-22T18:12:57.082Z"
+              }
+            },
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 17,
+      "attributes": {
+        "url": "https://opensea.io/collection/starblind-zero",
+        "description": null,
+        "platform": "OpenSea",
+        "version": null,
+        "releaseDate": null,
+        "video": null,
+        "createdAt": "2024-08-20T12:04:13.519Z",
+        "updatedAt": "2024-12-11T15:40:16.998Z",
+        "publishedAt": "2024-08-20T12:04:40.334Z",
+        "creator": "LightningWorks",
+        "title": "Starblind Zero",
+        "creatorUrl": "https://opensea.io/collection/starblind-zero",
+        "sashlabel": null,
+        "sortOrder": 80,
+        "isAlienWorldsApp": null,
+        "image": {
+          "data": {
+            "id": 1915,
+            "attributes": {
+              "name": "Rectangle 4132967.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 280,
+              "height": 280,
+              "formats": {
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_Rectangle_4132967_392f561f1a.png",
+                  "hash": "thumbnail_Rectangle_4132967_392f561f1a",
+                  "mime": "image/png",
+                  "name": "thumbnail_Rectangle 4132967.png",
+                  "path": null,
+                  "size": 57.2,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "Rectangle_4132967_392f561f1a",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 45.73,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/Rectangle_4132967_392f561f1a.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-08-21T13:36:05.847Z",
+              "updatedAt": "2024-08-21T13:36:05.847Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 2,
+              "attributes": {
+                "name": "Content",
+                "description": null,
+                "createdAt": "2024-11-22T18:12:35.870Z",
+                "updatedAt": "2024-11-22T18:12:38.412Z",
+                "publishedAt": "2024-11-22T18:12:38.407Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 18,
+      "attributes": {
+        "url": " https://test.newgenesis.io/",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": null,
+        "video": null,
+        "createdAt": "2024-08-20T12:08:14.830Z",
+        "updatedAt": "2026-01-29T09:35:17.949Z",
+        "publishedAt": "2024-08-20T12:08:15.735Z",
+        "creator": "New Genesis",
+        "title": "Coming Soon",
+        "creatorUrl": null,
+        "sashlabel": null,
+        "sortOrder": 2147483647,
+        "isAlienWorldsApp": true,
+        "image": {
+          "data": {
+            "id": 2260,
+            "attributes": {
+              "name": "3.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1000,
+              "height": 1000,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_3_d0c7097c0e.png",
+                  "hash": "tiny_3_d0c7097c0e",
+                  "mime": "image/png",
+                  "name": "tiny_3.png",
+                  "path": null,
+                  "size": 252.94,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_3_d0c7097c0e.png",
+                  "hash": "small_3_d0c7097c0e",
+                  "mime": "image/png",
+                  "name": "small_3.png",
+                  "path": null,
+                  "size": 652.99,
+                  "width": 500,
+                  "height": 500
+                },
+                "medium": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/medium_3_d0c7097c0e.png",
+                  "hash": "medium_3_d0c7097c0e",
+                  "mime": "image/png",
+                  "name": "medium_3.png",
+                  "path": null,
+                  "size": 1410.04,
+                  "width": 750,
+                  "height": 750
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_3_d0c7097c0e.png",
+                  "hash": "thumbnail_3_d0c7097c0e",
+                  "mime": "image/png",
+                  "name": "thumbnail_3.png",
+                  "path": null,
+                  "size": 74.66,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "3_d0c7097c0e",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 446.85,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/3_d0c7097c0e.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2026-01-29T09:32:48.099Z",
+              "updatedAt": "2026-01-29T09:32:48.099Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 19,
+      "attributes": {
+        "url": "https://www.illusive.gg/communities/alien-worlds/",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": null,
+        "video": null,
+        "createdAt": "2024-08-20T12:19:35.342Z",
+        "updatedAt": "2024-12-12T13:20:55.485Z",
+        "publishedAt": "2024-08-20T12:19:36.807Z",
+        "creator": "Blacklusion",
+        "title": "Illusive.gg",
+        "creatorUrl": "https://www.illusive.gg/communities/alien-worlds/",
+        "sashlabel": null,
+        "sortOrder": 100,
+        "isAlienWorldsApp": false,
+        "image": {
+          "data": {
+            "id": 1914,
+            "attributes": {
+              "name": "illusive2.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 560,
+              "height": 560,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_illusive2_aedaa71643.png",
+                  "hash": "tiny_illusive2_aedaa71643",
+                  "mime": "image/png",
+                  "name": "tiny_illusive2.png",
+                  "path": null,
+                  "size": 16.68,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_illusive2_aedaa71643.png",
+                  "hash": "small_illusive2_aedaa71643",
+                  "mime": "image/png",
+                  "name": "small_illusive2.png",
+                  "path": null,
+                  "size": 39.49,
+                  "width": 500,
+                  "height": 500
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_illusive2_aedaa71643.png",
+                  "hash": "thumbnail_illusive2_aedaa71643",
+                  "mime": "image/png",
+                  "name": "thumbnail_illusive2.png",
+                  "path": null,
+                  "size": 6.23,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "illusive2_aedaa71643",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 11.07,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/illusive2_aedaa71643.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-08-20T13:36:09.574Z",
+              "updatedAt": "2024-08-20T13:36:09.574Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 3,
+              "attributes": {
+                "name": "Tools",
+                "description": null,
+                "createdAt": "2024-11-22T18:12:55.492Z",
+                "updatedAt": "2024-12-12T13:34:48.927Z",
+                "publishedAt": "2024-11-22T18:12:57.082Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 20,
+      "attributes": {
+        "url": "https://ultrarare.medium.com/meta-battler-current-events-6e1f0302d605",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": null,
+        "video": null,
+        "createdAt": "2024-08-20T12:23:51.559Z",
+        "updatedAt": "2024-12-11T15:35:15.769Z",
+        "publishedAt": "2024-08-20T12:23:52.491Z",
+        "creator": "Ultra Rare",
+        "title": "Meta Battler",
+        "creatorUrl": "https://ultrarare.medium.com/meta-battler-current-events-6e1f0302d605",
+        "sashlabel": null,
+        "sortOrder": 22,
+        "isAlienWorldsApp": null,
+        "image": {
+          "data": {
+            "id": 1968,
+            "attributes": {
+              "name": "arena min.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 802,
+              "height": 802,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_arena_min_561ada99b5.png",
+                  "hash": "tiny_arena_min_561ada99b5",
+                  "mime": "image/png",
+                  "name": "tiny_arena min.png",
+                  "path": null,
+                  "size": 262.32,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_arena_min_561ada99b5.png",
+                  "hash": "small_arena_min_561ada99b5",
+                  "mime": "image/png",
+                  "name": "small_arena min.png",
+                  "path": null,
+                  "size": 688.37,
+                  "width": 500,
+                  "height": 500
+                },
+                "medium": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/medium_arena_min_561ada99b5.png",
+                  "hash": "medium_arena_min_561ada99b5",
+                  "mime": "image/png",
+                  "name": "medium_arena min.png",
+                  "path": null,
+                  "size": 1467.83,
+                  "width": 750,
+                  "height": 750
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_arena_min_561ada99b5.png",
+                  "hash": "thumbnail_arena_min_561ada99b5",
+                  "mime": "image/png",
+                  "name": "thumbnail_arena min.png",
+                  "path": null,
+                  "size": 76.71,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "arena_min_561ada99b5",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 268.51,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/arena_min_561ada99b5.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-10-23T12:07:28.638Z",
+              "updatedAt": "2024-10-23T12:07:28.638Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 21,
+      "attributes": {
+        "url": "https://mbground.gitbook.io/game",
+        "description": null,
+        "platform": "Download",
+        "version": null,
+        "releaseDate": null,
+        "video": null,
+        "createdAt": "2024-08-20T12:26:51.354Z",
+        "updatedAt": "2024-12-11T15:35:06.856Z",
+        "publishedAt": "2024-08-20T12:26:52.695Z",
+        "creator": "AW Community",
+        "title": "Mercenary Battlegrounds",
+        "creatorUrl": "https://mbground.gitbook.io/game",
+        "sashlabel": null,
+        "sortOrder": 20,
+        "isAlienWorldsApp": null,
+        "image": {
+          "data": {
+            "id": 1978,
+            "attributes": {
+              "name": "towers.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1000,
+              "height": 1000,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_towers_172e3d530e.png",
+                  "hash": "tiny_towers_172e3d530e",
+                  "mime": "image/png",
+                  "name": "tiny_towers.png",
+                  "path": null,
+                  "size": 210.57,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_towers_172e3d530e.png",
+                  "hash": "small_towers_172e3d530e",
+                  "mime": "image/png",
+                  "name": "small_towers.png",
+                  "path": null,
+                  "size": 528.37,
+                  "width": 500,
+                  "height": 500
+                },
+                "medium": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/medium_towers_172e3d530e.png",
+                  "hash": "medium_towers_172e3d530e",
+                  "mime": "image/png",
+                  "name": "medium_towers.png",
+                  "path": null,
+                  "size": 1122.34,
+                  "width": 750,
+                  "height": 750
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_towers_172e3d530e.png",
+                  "hash": "thumbnail_towers_172e3d530e",
+                  "mime": "image/png",
+                  "name": "thumbnail_towers.png",
+                  "path": null,
+                  "size": 65.12,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "towers_172e3d530e",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 389.49,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/towers_172e3d530e.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-11-27T14:30:01.006Z",
+              "updatedAt": "2024-11-27T14:30:01.006Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 22,
+      "attributes": {
+        "url": "https://www.outlawtroopers.io/troopers",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": null,
+        "video": null,
+        "createdAt": "2024-10-22T15:43:27.446Z",
+        "updatedAt": "2025-01-15T11:01:07.232Z",
+        "publishedAt": "2024-10-22T15:43:51.159Z",
+        "creator": "FGL",
+        "title": "Outlaw Troopers",
+        "creatorUrl": "https://www.outlawtroopers.io/troopers",
+        "sashlabel": null,
+        "sortOrder": 21,
+        "isAlienWorldsApp": null,
+        "image": {
+          "data": {
+            "id": 1979,
+            "attributes": {
+              "name": "outlaws.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1000,
+              "height": 1000,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_outlaws_a1aa3b4732.png",
+                  "hash": "tiny_outlaws_a1aa3b4732",
+                  "mime": "image/png",
+                  "name": "tiny_outlaws.png",
+                  "path": null,
+                  "size": 217.21,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_outlaws_a1aa3b4732.png",
+                  "hash": "small_outlaws_a1aa3b4732",
+                  "mime": "image/png",
+                  "name": "small_outlaws.png",
+                  "path": null,
+                  "size": 556.38,
+                  "width": 500,
+                  "height": 500
+                },
+                "medium": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/medium_outlaws_a1aa3b4732.png",
+                  "hash": "medium_outlaws_a1aa3b4732",
+                  "mime": "image/png",
+                  "name": "medium_outlaws.png",
+                  "path": null,
+                  "size": 1180.58,
+                  "width": 750,
+                  "height": 750
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_outlaws_a1aa3b4732.png",
+                  "hash": "thumbnail_outlaws_a1aa3b4732",
+                  "mime": "image/png",
+                  "name": "thumbnail_outlaws.png",
+                  "path": null,
+                  "size": 64.84,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "outlaws_a1aa3b4732",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 425.93,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/outlaws_a1aa3b4732.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-11-27T14:30:03.265Z",
+              "updatedAt": "2024-11-27T14:31:46.696Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 23,
+      "attributes": {
+        "url": "/lore",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": null,
+        "video": null,
+        "createdAt": "2024-11-22T17:57:14.194Z",
+        "updatedAt": "2026-03-30T16:47:04.398Z",
+        "publishedAt": "2024-12-09T13:24:07.713Z",
+        "creator": "Alien Worlds",
+        "title": "Lore",
+        "creatorUrl": "/lore",
+        "sashlabel": null,
+        "sortOrder": -5,
+        "isAlienWorldsApp": true,
+        "image": {
+          "data": {
+            "id": 1998,
+            "attributes": {
+              "name": "lore.svg",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1000,
+              "height": 1000,
+              "formats": null,
+              "hash": "lore_140f0b9c7c",
+              "ext": ".svg",
+              "mime": "image/svg+xml",
+              "size": 3.89,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/lore_140f0b9c7c.svg",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-12-09T13:08:31.727Z",
+              "updatedAt": "2024-12-09T13:08:31.727Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 2,
+              "attributes": {
+                "name": "Content",
+                "description": null,
+                "createdAt": "2024-11-22T18:12:35.870Z",
+                "updatedAt": "2024-11-22T18:12:38.412Z",
+                "publishedAt": "2024-11-22T18:12:38.407Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 24,
+      "attributes": {
+        "url": "/mining/tools",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": null,
+        "video": null,
+        "createdAt": "2024-12-09T13:13:51.657Z",
+        "updatedAt": "2024-12-11T15:37:12.709Z",
+        "publishedAt": "2024-12-09T13:24:23.272Z",
+        "creator": "Alien Worlds",
+        "title": "Mining",
+        "creatorUrl": "/mining/tools",
+        "sashlabel": null,
+        "sortOrder": -4,
+        "isAlienWorldsApp": true,
+        "image": {
+          "data": {
+            "id": 1999,
+            "attributes": {
+              "name": "Mining.svg",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1001,
+              "height": 1000,
+              "formats": null,
+              "hash": "Mining_61c4702948",
+              "ext": ".svg",
+              "mime": "image/svg+xml",
+              "size": 3.24,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/Mining_61c4702948.svg",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-12-09T13:13:40.329Z",
+              "updatedAt": "2024-12-09T13:13:40.329Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 25,
+      "attributes": {
+        "url": "/syndicates",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": null,
+        "video": null,
+        "createdAt": "2024-12-09T13:14:32.406Z",
+        "updatedAt": "2024-12-11T15:37:40.851Z",
+        "publishedAt": "2024-12-09T13:23:56.101Z",
+        "creator": "Alien Worlds",
+        "title": "Governance",
+        "creatorUrl": "/syndicates",
+        "sashlabel": null,
+        "sortOrder": -3,
+        "isAlienWorldsApp": true,
+        "image": {
+          "data": {
+            "id": 2000,
+            "attributes": {
+              "name": "Governance.svg",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1001,
+              "height": 1000,
+              "formats": null,
+              "hash": "Governance_2efe82dd92",
+              "ext": ".svg",
+              "mime": "image/svg+xml",
+              "size": 3.15,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/Governance_2efe82dd92.svg",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-12-09T13:14:24.021Z",
+              "updatedAt": "2024-12-09T13:14:24.021Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 3,
+              "attributes": {
+                "name": "Tools",
+                "description": null,
+                "createdAt": "2024-11-22T18:12:55.492Z",
+                "updatedAt": "2024-12-12T13:34:48.927Z",
+                "publishedAt": "2024-11-22T18:12:57.082Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 26,
+      "attributes": {
+        "url": "/missions",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": null,
+        "video": null,
+        "createdAt": "2024-12-09T13:15:11.456Z",
+        "updatedAt": "2024-12-11T15:37:20.123Z",
+        "publishedAt": "2024-12-09T13:24:51.142Z",
+        "creator": "Alien Worlds",
+        "title": "Missions",
+        "creatorUrl": "/missions",
+        "sashlabel": null,
+        "sortOrder": -2,
+        "isAlienWorldsApp": true,
+        "image": {
+          "data": {
+            "id": 2001,
+            "attributes": {
+              "name": "Missions.svg",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1001,
+              "height": 1000,
+              "formats": null,
+              "hash": "Missions_a0a79adcd0",
+              "ext": ".svg",
+              "mime": "image/svg+xml",
+              "size": 2.48,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/Missions_a0a79adcd0.svg",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-12-09T13:15:05.446Z",
+              "updatedAt": "2024-12-09T13:15:05.446Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 27,
+      "attributes": {
+        "url": "https://teleport.alienworlds.io/",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": null,
+        "video": null,
+        "createdAt": "2024-12-09T13:16:07.029Z",
+        "updatedAt": "2024-12-11T15:37:50.735Z",
+        "publishedAt": "2024-12-09T13:25:07.065Z",
+        "creator": "Alien Worlds",
+        "title": "Teleport",
+        "creatorUrl": "https://teleport.alienworlds.io/",
+        "sashlabel": null,
+        "sortOrder": -1,
+        "isAlienWorldsApp": false,
+        "image": {
+          "data": {
+            "id": 2002,
+            "attributes": {
+              "name": "Teleport.svg",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1001,
+              "height": 1000,
+              "formats": null,
+              "hash": "Teleport_f2438abd10",
+              "ext": ".svg",
+              "mime": "image/svg+xml",
+              "size": 2.13,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/Teleport_f2438abd10.svg",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-12-09T13:15:58.190Z",
+              "updatedAt": "2024-12-09T13:15:58.190Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 3,
+              "attributes": {
+                "name": "Tools",
+                "description": null,
+                "createdAt": "2024-11-22T18:12:55.492Z",
+                "updatedAt": "2024-12-12T13:34:48.927Z",
+                "publishedAt": "2024-11-22T18:12:57.082Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 28,
+      "attributes": {
+        "url": "https://lightningworks.io/market/",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": "2024-05-01",
+        "video": null,
+        "createdAt": "2024-12-12T13:18:45.081Z",
+        "updatedAt": "2026-01-29T09:30:19.233Z",
+        "publishedAt": "2024-12-12T13:19:21.621Z",
+        "creator": "LightningWorks",
+        "title": "Starblind ",
+        "creatorUrl": "https://lightningworks.io/",
+        "sashlabel": null,
+        "sortOrder": 79,
+        "isAlienWorldsApp": false,
+        "image": {
+          "data": {
+            "id": 2010,
+            "attributes": {
+              "name": "2 (3).png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1000,
+              "height": 1000,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_2_3_192dcae4a3.png",
+                  "hash": "tiny_2_3_192dcae4a3",
+                  "mime": "image/png",
+                  "name": "tiny_2 (3).png",
+                  "path": null,
+                  "size": 214.41,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_2_3_192dcae4a3.png",
+                  "hash": "small_2_3_192dcae4a3",
+                  "mime": "image/png",
+                  "name": "small_2 (3).png",
+                  "path": null,
+                  "size": 533.37,
+                  "width": 500,
+                  "height": 500
+                },
+                "medium": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/medium_2_3_192dcae4a3.png",
+                  "hash": "medium_2_3_192dcae4a3",
+                  "mime": "image/png",
+                  "name": "medium_2 (3).png",
+                  "path": null,
+                  "size": 1139.56,
+                  "width": 750,
+                  "height": 750
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_2_3_192dcae4a3.png",
+                  "hash": "thumbnail_2_3_192dcae4a3",
+                  "mime": "image/png",
+                  "name": "thumbnail_2 (3).png",
+                  "path": null,
+                  "size": 66.32,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "2_3_192dcae4a3",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 410.15,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/2_3_192dcae4a3.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-12-12T13:16:35.723Z",
+              "updatedAt": "2024-12-12T13:16:35.723Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 2,
+              "attributes": {
+                "name": "Content",
+                "description": null,
+                "createdAt": "2024-11-22T18:12:35.870Z",
+                "updatedAt": "2024-11-22T18:12:38.412Z",
+                "publishedAt": "2024-11-22T18:12:38.407Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 30,
+      "attributes": {
+        "url": "https://siegeworlds.com/",
+        "description": null,
+        "platform": "STEAM",
+        "version": null,
+        "releaseDate": "2024-12-02",
+        "video": null,
+        "createdAt": "2024-12-12T13:24:16.152Z",
+        "updatedAt": "2024-12-12T13:26:53.807Z",
+        "publishedAt": "2024-12-12T13:24:17.301Z",
+        "creator": "LightningWorks",
+        "title": "Coming Soon",
+        "creatorUrl": "https://siegeworlds.com/",
+        "sashlabel": null,
+        "sortOrder": 120,
+        "isAlienWorldsApp": false,
+        "image": {
+          "data": {
+            "id": 2009,
+            "attributes": {
+              "name": "3.2.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1000,
+              "height": 1000,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_3_2_4d55815870.png",
+                  "hash": "tiny_3_2_4d55815870",
+                  "mime": "image/png",
+                  "name": "tiny_3.2.png",
+                  "path": null,
+                  "size": 22.7,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_3_2_4d55815870.png",
+                  "hash": "small_3_2_4d55815870",
+                  "mime": "image/png",
+                  "name": "small_3.2.png",
+                  "path": null,
+                  "size": 46.94,
+                  "width": 500,
+                  "height": 500
+                },
+                "medium": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/medium_3_2_4d55815870.png",
+                  "hash": "medium_3_2_4d55815870",
+                  "mime": "image/png",
+                  "name": "medium_3.2.png",
+                  "path": null,
+                  "size": 93.34,
+                  "width": 750,
+                  "height": 750
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_3_2_4d55815870.png",
+                  "hash": "thumbnail_3_2_4d55815870",
+                  "mime": "image/png",
+                  "name": "thumbnail_3.2.png",
+                  "path": null,
+                  "size": 10.5,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "3_2_4d55815870",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 38.73,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/3_2_4d55815870.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2024-12-12T13:16:31.824Z",
+              "updatedAt": "2024-12-12T13:16:31.824Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 31,
+      "attributes": {
+        "url": "https://www.planetarydefense.io/",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": "2023-02-01",
+        "video": null,
+        "createdAt": "2025-01-15T12:32:46.322Z",
+        "updatedAt": "2025-02-12T11:36:53.006Z",
+        "publishedAt": "2025-01-15T12:33:14.779Z",
+        "creator": "MjaM",
+        "title": "Planetary Defense ",
+        "creatorUrl": "https://www.planetarydefense.io/",
+        "sashlabel": null,
+        "sortOrder": 22,
+        "isAlienWorldsApp": false,
+        "image": {
+          "data": {
+            "id": 2037,
+            "attributes": {
+              "name": "PD Arena Icon (rounded corners).png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1080,
+              "height": 1080,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_PD_Arena_Icon_rounded_corners_2329d34629.png",
+                  "hash": "tiny_PD_Arena_Icon_rounded_corners_2329d34629",
+                  "mime": "image/png",
+                  "name": "tiny_PD Arena Icon (rounded corners).png",
+                  "path": null,
+                  "size": 234.93,
+                  "width": 300,
+                  "height": 300
+                },
+                "large": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/large_PD_Arena_Icon_rounded_corners_2329d34629.png",
+                  "hash": "large_PD_Arena_Icon_rounded_corners_2329d34629",
+                  "mime": "image/png",
+                  "name": "large_PD Arena Icon (rounded corners).png",
+                  "path": null,
+                  "size": 2112.68,
+                  "width": 1000,
+                  "height": 1000
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_PD_Arena_Icon_rounded_corners_2329d34629.png",
+                  "hash": "small_PD_Arena_Icon_rounded_corners_2329d34629",
+                  "mime": "image/png",
+                  "name": "small_PD Arena Icon (rounded corners).png",
+                  "path": null,
+                  "size": 595.78,
+                  "width": 500,
+                  "height": 500
+                },
+                "medium": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/medium_PD_Arena_Icon_rounded_corners_2329d34629.png",
+                  "hash": "medium_PD_Arena_Icon_rounded_corners_2329d34629",
+                  "mime": "image/png",
+                  "name": "medium_PD Arena Icon (rounded corners).png",
+                  "path": null,
+                  "size": 1258.69,
+                  "width": 750,
+                  "height": 750
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_PD_Arena_Icon_rounded_corners_2329d34629.png",
+                  "hash": "thumbnail_PD_Arena_Icon_rounded_corners_2329d34629",
+                  "mime": "image/png",
+                  "name": "thumbnail_PD Arena Icon (rounded corners).png",
+                  "path": null,
+                  "size": 71.14,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "PD_Arena_Icon_rounded_corners_2329d34629",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 437.64,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/PD_Arena_Icon_rounded_corners_2329d34629.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2025-02-12T11:36:40.600Z",
+              "updatedAt": "2025-02-12T11:36:40.600Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 32,
+      "attributes": {
+        "url": "https://alienworlds.io/blogs/mayhem-alien-worlds/",
+        "description": null,
+        "platform": "Download",
+        "version": null,
+        "releaseDate": "2023-02-01",
+        "video": null,
+        "createdAt": "2025-01-15T12:37:14.106Z",
+        "updatedAt": "2025-09-22T11:09:26.361Z",
+        "publishedAt": "2025-01-15T12:37:15.270Z",
+        "creator": "Mercury Forge",
+        "title": "Mayhem",
+        "creatorUrl": null,
+        "sashlabel": null,
+        "sortOrder": 4,
+        "isAlienWorldsApp": false,
+        "image": {
+          "data": {
+            "id": 2024,
+            "attributes": {
+              "name": "Mayhem.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1000,
+              "height": 1000,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_Mayhem_09e64443b0.png",
+                  "hash": "tiny_Mayhem_09e64443b0",
+                  "mime": "image/png",
+                  "name": "tiny_Mayhem.png",
+                  "path": null,
+                  "size": 177.5,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_Mayhem_09e64443b0.png",
+                  "hash": "small_Mayhem_09e64443b0",
+                  "mime": "image/png",
+                  "name": "small_Mayhem.png",
+                  "path": null,
+                  "size": 453.56,
+                  "width": 500,
+                  "height": 500
+                },
+                "medium": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/medium_Mayhem_09e64443b0.png",
+                  "hash": "medium_Mayhem_09e64443b0",
+                  "mime": "image/png",
+                  "name": "medium_Mayhem.png",
+                  "path": null,
+                  "size": 960.03,
+                  "width": 750,
+                  "height": 750
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_Mayhem_09e64443b0.png",
+                  "hash": "thumbnail_Mayhem_09e64443b0",
+                  "mime": "image/png",
+                  "name": "thumbnail_Mayhem.png",
+                  "path": null,
+                  "size": 52.68,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "Mayhem_09e64443b0",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 327.5,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/Mayhem_09e64443b0.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2025-01-15T12:32:10.093Z",
+              "updatedAt": "2025-01-15T12:32:10.093Z"
+            }
+          }
+        },
+        "socialLinks": [
+          {
+            "id": 1,
+            "name": null,
+            "url": null
+          }
+        ],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 33,
+      "attributes": {
+        "url": "https://new.alienlegends.io/",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": "2026-01-05",
+        "video": null,
+        "createdAt": "2026-01-29T09:13:51.200Z",
+        "updatedAt": "2026-10-06T14:21:08.999Z",
+        "publishedAt": "2026-01-29T09:14:48.702Z",
+        "creator": "Alien Legends",
+        "title": "Alien Legends",
+        "creatorUrl": null,
+        "sashlabel": null,
+        "sortOrder": 3,
+        "isAlienWorldsApp": false,
+        "image": {
+          "data": {
+            "id": 2255,
+            "attributes": {
+              "name": "1.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1000,
+              "height": 1000,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_1_88591db48f.png",
+                  "hash": "tiny_1_88591db48f",
+                  "mime": "image/png",
+                  "name": "tiny_1.png",
+                  "path": null,
+                  "size": 253.73,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_1_88591db48f.png",
+                  "hash": "small_1_88591db48f",
+                  "mime": "image/png",
+                  "name": "small_1.png",
+                  "path": null,
+                  "size": 656.76,
+                  "width": 500,
+                  "height": 500
+                },
+                "medium": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/medium_1_88591db48f.png",
+                  "hash": "medium_1_88591db48f",
+                  "mime": "image/png",
+                  "name": "medium_1.png",
+                  "path": null,
+                  "size": 1413.64,
+                  "width": 750,
+                  "height": 750
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_1_88591db48f.png",
+                  "hash": "thumbnail_1_88591db48f",
+                  "mime": "image/png",
+                  "name": "thumbnail_1.png",
+                  "path": null,
+                  "size": 74.65,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "1_88591db48f",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 417.15,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/1_88591db48f.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2026-01-29T09:13:38.664Z",
+              "updatedAt": "2026-01-29T09:13:38.664Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 34,
+      "attributes": {
+        "url": "https://aw.outlawtroopers.io/racing/index.html",
+        "description": null,
+        "platform": "browser",
+        "version": null,
+        "releaseDate": "2026-10-01",
+        "video": null,
+        "createdAt": "2026-01-29T09:21:01.262Z",
+        "updatedAt": "2026-10-06T14:20:47.398Z",
+        "publishedAt": "2026-01-29T09:21:44.259Z",
+        "creator": "FGL",
+        "title": "Drone Racing",
+        "creatorUrl": "https://fgl.com/",
+        "sashlabel": null,
+        "sortOrder": 2,
+        "isAlienWorldsApp": false,
+        "image": {
+          "data": {
+            "id": 2256,
+            "attributes": {
+              "name": "2.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1000,
+              "height": 1000,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_2_5f7530814e.png",
+                  "hash": "tiny_2_5f7530814e",
+                  "mime": "image/png",
+                  "name": "tiny_2.png",
+                  "path": null,
+                  "size": 139.28,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_2_5f7530814e.png",
+                  "hash": "small_2_5f7530814e",
+                  "mime": "image/png",
+                  "name": "small_2.png",
+                  "path": null,
+                  "size": 325.5,
+                  "width": 500,
+                  "height": 500
+                },
+                "medium": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/medium_2_5f7530814e.png",
+                  "hash": "medium_2_5f7530814e",
+                  "mime": "image/png",
+                  "name": "medium_2.png",
+                  "path": null,
+                  "size": 667.12,
+                  "width": 750,
+                  "height": 750
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_2_5f7530814e.png",
+                  "hash": "thumbnail_2_5f7530814e",
+                  "mime": "image/png",
+                  "name": "thumbnail_2.png",
+                  "path": null,
+                  "size": 47.3,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "2_5f7530814e",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 239.93,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/2_5f7530814e.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2026-01-29T09:20:53.118Z",
+              "updatedAt": "2026-01-29T09:20:53.118Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 35,
+      "attributes": {
+        "url": "https://tacostudios.io/",
+        "description": null,
+        "platform": "Browser",
+        "version": null,
+        "releaseDate": null,
+        "video": null,
+        "createdAt": "2026-01-29T09:22:54.231Z",
+        "updatedAt": "2026-01-29T09:23:31.770Z",
+        "publishedAt": "2026-01-29T09:23:00.616Z",
+        "creator": "Taco Studios",
+        "title": "Coming Soon",
+        "creatorUrl": null,
+        "sashlabel": null,
+        "sortOrder": 99999999,
+        "isAlienWorldsApp": false,
+        "image": {
+          "data": {
+            "id": 2257,
+            "attributes": {
+              "name": "4.png",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1000,
+              "height": 1000,
+              "formats": {
+                "tiny": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tiny_4_c920181e15.png",
+                  "hash": "tiny_4_c920181e15",
+                  "mime": "image/png",
+                  "name": "tiny_4.png",
+                  "path": null,
+                  "size": 62.86,
+                  "width": 300,
+                  "height": 300
+                },
+                "small": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/small_4_c920181e15.png",
+                  "hash": "small_4_c920181e15",
+                  "mime": "image/png",
+                  "name": "small_4.png",
+                  "path": null,
+                  "size": 145.09,
+                  "width": 500,
+                  "height": 500
+                },
+                "medium": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/medium_4_c920181e15.png",
+                  "hash": "medium_4_c920181e15",
+                  "mime": "image/png",
+                  "name": "medium_4.png",
+                  "path": null,
+                  "size": 308.24,
+                  "width": 750,
+                  "height": 750
+                },
+                "thumbnail": {
+                  "ext": ".png",
+                  "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/thumbnail_4_c920181e15.png",
+                  "hash": "thumbnail_4_c920181e15",
+                  "mime": "image/png",
+                  "name": "thumbnail_4.png",
+                  "path": null,
+                  "size": 24.12,
+                  "width": 156,
+                  "height": 156
+                }
+              },
+              "hash": "4_c920181e15",
+              "ext": ".png",
+              "mime": "image/png",
+              "size": 102.94,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/4_c920181e15.png",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2026-01-29T09:22:50.809Z",
+              "updatedAt": "2026-01-29T09:22:50.809Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": [
+            {
+              "id": 1,
+              "attributes": {
+                "name": "Games",
+                "description": "Description",
+                "createdAt": "2024-11-21T14:17:02.362Z",
+                "updatedAt": "2024-11-21T14:17:09.692Z",
+                "publishedAt": "2024-11-21T14:17:09.684Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 40,
+      "attributes": {
+        "url": "/competitions",
+        "description": null,
+        "platform": "Browser",
+        "version": "1",
+        "releaseDate": "2026-03-30",
+        "video": null,
+        "createdAt": "2026-03-30T16:52:14.787Z",
+        "updatedAt": "2026-03-30T17:13:12.615Z",
+        "publishedAt": "2026-03-30T16:52:16.028Z",
+        "creator": "Alien Worlds",
+        "title": "Competitions",
+        "creatorUrl": "/competitions",
+        "sashlabel": null,
+        "sortOrder": -6,
+        "isAlienWorldsApp": true,
+        "image": {
+          "data": {
+            "id": 2276,
+            "attributes": {
+              "name": "tournaments.svg",
+              "alternativeText": null,
+              "caption": null,
+              "width": 1000,
+              "height": 1000,
+              "formats": null,
+              "hash": "tournaments_cf02ded039",
+              "ext": ".svg",
+              "mime": "image/svg+xml",
+              "size": 3.22,
+              "url": "https://alienworlds-media-bucket.s3.eu-central-1.amazonaws.com/tournaments_cf02ded039.svg",
+              "previewUrl": null,
+              "provider": "aws-s3",
+              "provider_metadata": null,
+              "createdAt": "2026-03-30T16:43:01.259Z",
+              "updatedAt": "2026-03-30T16:43:01.259Z"
+            }
+          }
+        },
+        "socialLinks": [],
+        "action": null,
+        "categories": {
+          "data": []
+        }
+      }
+    }
+  ]
+}
