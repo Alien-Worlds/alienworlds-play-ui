@@ -250,6 +250,7 @@ export const tryStakeVotePower = pipe(
     if (state.wax.lastTransactionError) {
       toastErrorMessage(state.wax.lastTransactionError)
       state.wax.lastTransactionError = null
+      state.wax.actionProgressState = RequestState.Failed
       return false
     }
 
@@ -277,6 +278,7 @@ export const tryVotingCandidates = pipe(
     if (state.wax.lastTransactionError) {
       toastErrorMessage(state.wax.lastTransactionError)
       state.wax.lastTransactionError = null
+      state.wax.actionProgressState = RequestState.Failed
       return false
     }
     toastMessage(`Candidates voted successfully.`)
@@ -309,7 +311,7 @@ export const updateCandidancyProposal = pipe(
 )
 
 export const tryUnstakeVotePower = pipe(
-  async ({ state, effects }: Context, quantity: string): Promise<any> => {
+  async ({ state, effects }: Context, quantity: string) => {
     state.wax.actionProgressState = RequestState.InProgress
 
     await effects.wax.api.unStakeVotePower(quantity)
@@ -317,15 +319,20 @@ export const tryUnstakeVotePower = pipe(
       toastErrorMessage(state.wax.lastTransactionError)
       state.wax.actionProgressState = RequestState.Failed
       state.wax.lastTransactionError = null
-      return null
+      return false
     }
 
-    return null
+    toastMessage(`Unstaking Vote Power successfully.`)
+    // UnstakingVotePower closes as soon as it sends, so nothing is left to reset a success (and
+    // SignVoteModal would close on it): clear the progress instead.
+    state.wax.actionProgressState = null
+    return true
   },
   catchError(({ state }: Context, error) => {
     state.wax.actionProgressState = RequestState.Failed
-    toastMessage(`Unstaking Vote Power successfully. ${error}`)
+    toastErrorMessage(error?.message ?? 'Unstaking Vote Power Failed.')
     console.error(error)
+    return false
   })
 )
 

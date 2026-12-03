@@ -31,7 +31,6 @@ export const PlanetDetails = () => {
   } = useAppState()
 
   const {
-    wax: { setIsSyndicatesSidebarOpen },
     main: { showGovernanceDetailsPage },
   } = useActions()
 
@@ -56,8 +55,8 @@ export const PlanetDetails = () => {
   const loading = msigsProposalsLoading || daoLoading || daoDetailsLoading
 
   useEffect(() => {
+    // The sidebar opens itself on desktop when shown.
     showGovernanceDetailsPage(planetId)
-    setIsSyndicatesSidebarOpen(true)
   }, [])
 
   const CustodianListCard = memo(() => {

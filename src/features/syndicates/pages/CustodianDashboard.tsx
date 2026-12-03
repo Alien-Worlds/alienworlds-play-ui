@@ -32,7 +32,7 @@ import { useParams } from 'react-router-dom'
 import Select from 'react-select'
 import { useModalStore } from 'shared/store/modalStore'
 import { Colors } from 'shared/util/colors'
-import { dacUnionIdToPlanet, isUnionDAO, unionDAOFinder } from 'shared/util/helpers'
+import { dacUnionIdToPlanet, isUnionDAO } from 'shared/util/helpers'
 import { useActions, useAppState } from 'store'
 
 const proposalTypes: { value: string; label: string }[] = [
@@ -136,7 +136,7 @@ export const CustodianDashboard = () => {
   const setSecondaryModalActive = useModalStore((state) => state.setSecondaryModalActive)
 
   const { msigsProposals, loading }: { msigsProposals: MsigsResponse[]; loading: boolean } =
-    useMsigsProposals(isUnionDAO(selectedDacId) ? unionDAOFinder(selectedDacId) : selectedDacId)
+    useMsigsProposals(selectedDacId)
   const { planetId } = useParams()
 
   const {
@@ -163,7 +163,8 @@ export const CustodianDashboard = () => {
   const [numofCustodian, setNumberOfCustodian] = useState<number>(5)
   const [maxVotes, setMaxVotes] = useState<number>(2)
   const [threshold, setThreshold] = useState<number>(2)
-  const [sliderValue, setSliderValue] = useState(50)
+  // DTAP claim rate in percent (0-10), sent as percent x 100.
+  const [sliderValue, setSliderValue] = useState(5)
   const [electionSliderValue, setElectionSliderValue] = useState(30)
 
   const labelStyles = {
@@ -816,7 +817,7 @@ export const CustodianDashboard = () => {
                             </Text>
                             <Slider
                               aria-label="slider-ex-6"
-                              defaultValue={5}
+                              value={sliderValue}
                               min={0}
                               max={10}
                               step={0.01}

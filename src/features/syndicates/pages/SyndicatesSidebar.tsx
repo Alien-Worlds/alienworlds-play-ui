@@ -270,11 +270,12 @@ export const SyndicatesSidebar = memo(() => {
     }
   }, [unstakes, voteDelay, isClaimTokensAvailable])
 
+  // Open on desktop and closed below it, when shown and whenever the screen crosses that size.
+  // Only then: opening or closing it by hand sticks.
   useEffect(() => {
-    if (memoizedIsSyndicatesSidebarOpen !== !isNotDesktop) {
-      setIsSyndicatesSidebarOpen(!isNotDesktop)
-    }
-  }, [isNotDesktop, memoizedIsSyndicatesSidebarOpen, setIsSyndicatesSidebarOpen])
+    if (isNotDesktop === undefined) return
+    setIsSyndicatesSidebarOpen(!isNotDesktop)
+  }, [isNotDesktop])
 
   const handleSyndicateSidebarMenuClick = useCallback(
     (url: string) => {
