@@ -21,8 +21,8 @@ import { useClickAway } from 'react-use'
 import { useModalStore } from 'shared/store/modalStore'
 import { useSessionStore } from 'shared/store/sessionStore'
 import { useScreenSize } from 'shared/util/hooks'
+import { toastErrorMessage } from 'shared/util/toast'
 import { useAppState } from 'store'
-import { toastErrorMessage } from 'store/main/actions'
 import { PagePath } from 'store/main/types'
 
 export const CandidateListPage = () => {

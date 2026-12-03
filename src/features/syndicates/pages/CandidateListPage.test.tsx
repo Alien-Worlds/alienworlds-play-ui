@@ -16,7 +16,7 @@ import {
 import { useModalStore } from 'shared/store/modalStore'
 import { useSessionStore } from 'shared/store/sessionStore'
 import { collectEvent } from 'shared/util/analytics'
-import { toastErrorMessage } from 'store/main/actions'
+import { toastErrorMessage } from 'shared/util/toast'
 
 import { CandidateListPage } from './CandidateListPage'
 
@@ -26,7 +26,7 @@ jest.mock(
   () => jest.requireActual('features/syndicates/testUtils/mocks').configMock
 )
 jest.mock('store', () => jest.requireActual('features/syndicates/testUtils/mockStore').storeMock)
-jest.mock('store/main/actions', () => ({ toastErrorMessage: jest.fn() }))
+jest.mock('shared/util/toast', () => ({ toastErrorMessage: jest.fn() }))
 jest.mock(
   'graphql/hooks/useStructuredDaoDetail',
   () =>
