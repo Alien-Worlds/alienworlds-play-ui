@@ -8,9 +8,11 @@ import {
   setMockState,
 } from 'features/syndicates/testUtils/mockStore'
 import { useSessionStore } from 'shared/store/sessionStore'
+import { collectEvent } from 'shared/util/analytics'
 
 import { PlanetSelect } from './PlanetSelect'
 
+jest.mock('shared/util/analytics', () => ({ collectEvent: jest.fn() }))
 jest.mock('store', () => jest.requireActual('features/syndicates/testUtils/mockStore').storeMock)
 jest.mock(
   'graphql/hooks/useDaoDetails',
@@ -43,15 +45,16 @@ jest.mock('shared/util/config', () => ({
   },
 }))
 
+const mockCollectEvent = collectEvent as jest.Mock
+
 const setup = (selectedDacId = 'naron') => {
   const actions = {
     setSelectedDacId: jest.fn((id: string) => setMockState('wax', { selectedDacId: id })),
     setIsSyndicatesSidebarOpen: jest.fn(),
   }
-  const main = { showGovernancePage: jest.fn() }
-  mockStore({ state: { wax: { selectedDacId } }, actions: { wax: actions, main } })
+  mockStore({ state: { wax: { selectedDacId } }, actions: { wax: actions } })
   renderSyndicates(<PlanetSelect />, { at: '/syndicates' })
-  return { ...actions, ...main }
+  return { ...actions }
 }
 
 beforeEach(() => {
@@ -61,10 +64,14 @@ beforeEach(() => {
 
 describe('PlanetSelect', () => {
   it('selects Naron, reports the visit and closes the syndicates sidebar on mount', () => {
-    const { setSelectedDacId, showGovernancePage, setIsSyndicatesSidebarOpen } = setup('kavian')
+    const { setSelectedDacId, setIsSyndicatesSidebarOpen } = setup('kavian')
 
     expect(setSelectedDacId).toHaveBeenCalledWith('naron')
-    expect(showGovernancePage).toHaveBeenCalledTimes(1)
+    expect(mockCollectEvent).toHaveBeenCalledTimes(1)
+    expect(mockCollectEvent).toHaveBeenCalledWith({
+      name: 'page_visit',
+      fields: { location: '/syndicates', planet: 'naron' },
+    })
     expect(setIsSyndicatesSidebarOpen).toHaveBeenCalledWith(false)
   })
 

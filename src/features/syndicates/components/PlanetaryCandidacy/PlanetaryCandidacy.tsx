@@ -8,18 +8,16 @@ import { PlanetaryScore } from 'features/syndicates/components/PlanetaryScore'
 import { PlanetaryTotalVotes } from 'features/syndicates/components/PlanetaryTotalVotes'
 import { PlanetaryVoteDecay } from 'features/syndicates/components/PlanetaryVoteDecay'
 import { PlanetaryVotePowerReceived } from 'features/syndicates/components/PlanetaryVotePowerReceived'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { Candidate, DaoDetailsResponse } from 'graphql/types'
 import { find, get } from 'lodash'
 import { useAssetsStore } from 'shared/store/assetsStore'
 import { useSessionStore } from 'shared/store/sessionStore'
 import { useScreenSize } from 'shared/util/hooks'
-import { useAppState } from 'store'
 
 export const PlanetaryCandidacy: VFC = () => {
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   const avatarAsset = useAssetsStore((state) => state.avatarAsset)
   const walletId = useSessionStore((state) => state.walletId)
 
@@ -59,7 +57,7 @@ export const PlanetaryCandidacy: VFC = () => {
           <VStack paddingBlock="10px" alignItems="start" rowGap="15px">
             <PlanetaryScore score={candidateProfile.rank} />
             <HStack flexWrap="wrap" gap="5px" alignItems="start">
-              <PlanetaryVotePowerReceived />
+              <PlanetaryVotePowerReceived votePower={candidateProfile.total_vote_power} />
               <PlanetaryVoteDecay voteDecay={candidateProfile.voteDecay} />
               <PlanetaryTotalVotes votes={candidateProfile.number_voters} />
             </HStack>
@@ -95,7 +93,7 @@ export const PlanetaryCandidacy: VFC = () => {
                   <PlanetaryName
                     name={candidateProfile?.flagged ? '' : candidateProfile?.profile.givenName}
                   />
-                  <PlanetaryVotePowerReceived />
+                  <PlanetaryVotePowerReceived votePower={candidateProfile?.total_vote_power} />
                 </HStack>
                 {/* SECOND ROW */}
                 <HStack

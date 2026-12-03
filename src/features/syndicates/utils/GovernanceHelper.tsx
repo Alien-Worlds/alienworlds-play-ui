@@ -7,21 +7,18 @@ import {
   UpdateIcon,
 } from '@alien-worlds/icons'
 import { Button } from '@alien-worlds/uikit'
-import { Box, chakra, Flex, HStack, Icon, Text, Th, Tr } from '@chakra-ui/react'
-import { LoreSortBy, LoreTableColumns } from 'features/lore/types/loreTypes'
+import { Box, Flex, HStack, Icon, Text } from '@chakra-ui/react'
 import {
   CandidatesSortByOptions,
   ProposalsTableColumns,
   ProposalStatus,
   ProposalActionStatus,
   ProposalButtonStatus,
-  ProposalsSortBy,
   ProposalStatusButton,
   VoteButtonStates,
   VoteButtonTypes,
   FlattenedProposal,
 } from 'features/syndicates/types/governanceTypes'
-import { motion } from 'framer-motion'
 import { Candidate, MsigsResponse } from 'graphql/types'
 import {
   toLower,
@@ -42,7 +39,6 @@ import { matchPath, matchRoutes } from 'react-router-dom'
 import { Column } from 'react-virtualized'
 import { Colors } from 'shared/util/colors'
 import { dacList } from 'shared/util/helpers'
-import { useActions, useAppState } from 'store'
 import { PagePath } from 'store/main/types'
 
 export const VoteButton = ({ voteStatus, onClick, postfix, isDisabled }: VoteButtonTypes) => {
@@ -743,131 +739,8 @@ export const TLabel = ({ text, ...props }) => {
   )
 }
 
-export const SortByTh = ({ sortBy, width }) => {
-  const {
-    wax: { setProposalsFilter },
-  } = useActions()
-  const {
-    wax: { proposalsFilter },
-  } = useAppState()
-
-  const onSelectSortBy = (value: ProposalsSortBy) => {
-    if (value === proposalsFilter.sortBy) {
-      setProposalsFilter({
-        ...proposalsFilter,
-        reversed: !proposalsFilter.reversed,
-      })
-      return
-    }
-    setProposalsFilter({
-      ...proposalsFilter,
-      sortBy: value,
-    })
-  }
-  return (
-    <Th
-      width={width}
-      border="none"
-      padding="10px"
-      cursor="pointer"
-      onClick={() => onSelectSortBy(sortBy)}
-    >
-      <chakra.span display="flex">
-        <Text
-          mr={2}
-          pl={3}
-          mb={4}
-          fontSize="sm"
-          fontFamily="tlm"
-          fontWeight="bold"
-          textTransform="uppercase"
-          color={proposalsFilter.sortBy === sortBy ? Colors.SNOW_WHITE : Colors.DI_SERRIA}
-        >
-          {LoreTableColumns[LoreSortBy[sortBy]]}
-        </Text>
-        {proposalsFilter.sortBy === sortBy && (
-          <>
-            {proposalsFilter.reversed ? (
-              <motion.div
-                initial={{ rotate: '180deg' }}
-                animate={{ rotate: '0deg' }}
-                exit={{
-                  rotate: '180deg',
-                  transition: { duration: 0.3 },
-                }}
-                transition={{ duration: 0.3 }}
-              >
-                <DropDownIcon boxSize="14px" />
-              </motion.div>
-            ) : (
-              <motion.div
-                initial={{ rotate: '0deg' }}
-                animate={{ rotate: '180deg', translateY: '-15px' }}
-                exit={{
-                  rotate: '0deg',
-                  transition: { duration: 0.3 },
-                }}
-                transition={{ duration: 0.3 }}
-              >
-                <DropDownIcon boxSize="14px" />
-              </motion.div>
-            )}
-          </>
-        )}
-      </chakra.span>
-    </Th>
-  )
-}
-
 // Table renderers
 
-export function proposalsTableHeaderRenderer(page: string) {
-  if (matchPath(PagePath.GovernanceDetails, page)) {
-    return (
-      <Tr>
-        <SortByTh sortBy={ProposalsSortBy.TITLE} width="20%" />
-        <SortByTh sortBy={ProposalsSortBy.CREATEDBY} width="10%" />
-        <SortByTh sortBy={ProposalsSortBy.TO} width="5%" />
-        <SortByTh sortBy={ProposalsSortBy.ITEM} width="12%" />
-        <SortByTh sortBy={ProposalsSortBy.DATE} width="8%" />
-        <SortByTh sortBy={ProposalsSortBy.VOTES} width="8%" />
-        <SortByTh sortBy={ProposalsSortBy.ITEM} width="10%" />
-      </Tr>
-    )
-  }
-
-  if (matchPath(PagePath.GovernanceCandidateProfile, page)) {
-    return (
-      <Tr>
-        <SortByTh sortBy={ProposalsSortBy.ID} width="7%" />
-        <SortByTh sortBy={ProposalsSortBy.TITLE} width="15%" />
-        <SortByTh sortBy={ProposalsSortBy.TO} width="5%" />
-        <SortByTh sortBy={ProposalsSortBy.ITEM} width="12%" />
-        <SortByTh sortBy={ProposalsSortBy.DATE} width="15%" />
-        <SortByTh sortBy={ProposalsSortBy.ACTION} width="7%" />
-        <SortByTh sortBy={ProposalsSortBy.STATUS} width="10%" />
-      </Tr>
-    )
-  }
-
-  if (matchPath(PagePath.GovernanceCustodianDashboard, page)) {
-    return (
-      <Tr>
-        <SortByTh sortBy={ProposalsSortBy.ID} width="7%" />
-        <SortByTh sortBy={ProposalsSortBy.TITLE} width="7%" />
-        <SortByTh sortBy={ProposalsSortBy.CREATEDBY} width="15%" />
-        <SortByTh sortBy={ProposalsSortBy.TO} width="5%" />
-        <SortByTh sortBy={ProposalsSortBy.PROPOSAL} width="7%" />
-        <SortByTh sortBy={ProposalsSortBy.ITEM} width="12%" />
-        <SortByTh sortBy={ProposalsSortBy.VOTES} width="10%" />
-        <SortByTh sortBy={ProposalsSortBy.ACTION} width="14%" />
-        <SortByTh sortBy={ProposalsSortBy.EXPIRATION} width="10%" />
-      </Tr>
-    )
-  }
-
-  return null
-}
 type ColumnConfig = {
   label: string
   dataKey: string

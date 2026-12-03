@@ -14,58 +14,47 @@ import {
   Flex,
 } from '@chakra-ui/react'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { motion } from 'framer-motion'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { useDaoGlobals } from 'graphql/hooks/useDaoGlobals'
-import { useWalletDaoDetails } from 'graphql/hooks/useWalletDaoDetails'
 import { DAO_DETAILS_QUERY } from 'graphql/queries'
-import { DaoDetailsResponse, DaoGlobalsResponse, DaoWalletDetailsResponse } from 'graphql/types'
+import { DaoGlobalsResponse } from 'graphql/types'
 import { capitalize } from 'lodash'
+import { generatePath, useNavigate } from 'react-router-dom'
 import { useModalStore } from 'shared/store/modalStore'
-import { useSessionStore } from 'shared/store/sessionStore'
 import { Colors } from 'shared/util/colors'
 import { config } from 'shared/util/config'
 import { convertPlanetIdToName } from 'shared/util/helpers'
-import { useActions, useAppState } from 'store'
+import { PagePath } from 'store/main/types'
 
 const AnimatedBox = motion(Box)
 
 const LockCandidancyModal = () => {
-  const {
-    wax: { selectedDacId, dacCandidacyProposalPayload },
-  } = useAppState()
-  const walletId = useSessionStore((state) => state.walletId)
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const dacCandidacyProposalPayload = useSyndicatesStore(
+    (state) => state.dacCandidacyProposalPayload
+  )
+  const navigate = useNavigate()
   const primaryModals = useModalStore((state) => state.primaryModals)
-  const {
-    daoDetails,
-    loading: loadingDaoDetails,
-  }: { daoDetails: DaoDetailsResponse; loading: boolean } = useDaoDetails(selectedDacId)
+  const { loading: loadingDaoDetails }: { loading: boolean } = useDaoDetails(selectedDacId)
   const client = useApolloClient()
   const {
     daoGlobals,
     loading: loadingDaoGlobals,
   }: { daoGlobals: DaoGlobalsResponse; loading: boolean } = useDaoGlobals(selectedDacId)
-  const { walletDaoDetails }: { walletDaoDetails: DaoWalletDetailsResponse; loading: boolean } =
-    useWalletDaoDetails({
-      dacId: selectedDacId,
-      walletId,
-    })
 
-  const {
-    wax: { registerNewCandidate },
-  } = useActions()
+  const registerNewCandidate = useSyndicatesStore((state) => state.registerNewCandidate)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)
 
   const handleClose = () => {
     setPrimaryModalActive({ modalName: 'LockCandidancyModal', value: false })
   }
   const handleSubmit = async () => {
-    await registerNewCandidate({
-      candidacyProposal: dacCandidacyProposalPayload,
-      selectedDac: daoDetails,
-      daoGlobals,
-      daoWalletDetails: walletDaoDetails,
-    })
+    const registered = await registerNewCandidate(dacCandidacyProposalPayload)
+    if (registered) {
+      navigate(generatePath(PagePath.GovernanceManageCandidacy, { planetId: selectedDacId }))
+    }
     await client.refetchQueries({ include: [DAO_DETAILS_QUERY] })
   }
   const iconSize = useBreakpointValue({

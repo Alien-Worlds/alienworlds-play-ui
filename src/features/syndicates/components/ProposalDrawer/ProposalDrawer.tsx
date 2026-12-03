@@ -16,6 +16,7 @@ import {
   createIcon,
 } from '@chakra-ui/react'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import {
   ProposalType,
   EosioAction,
@@ -38,7 +39,6 @@ import { useModalStore } from 'shared/store/modalStore'
 import { useSessionStore } from 'shared/store/sessionStore'
 import { Colors } from 'shared/util/colors'
 import { formatNumber } from 'shared/util/numbers'
-import { useActions, useAppState } from 'store'
 import { PagePath } from 'store/main/types'
 import { DACUserStatusType } from 'store/wax/types'
 import { v4 } from 'uuid'
@@ -121,13 +121,13 @@ const ProposalCard = ({ action, lastIndex = false, total = 0 }: ProposalCardType
 }
 
 export const ProposalDrawer = ({ proposal, isOpen, onClose }: ProposalDrawerType) => {
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   const walletId = useSessionStore((state) => state.walletId)
-  const {
-    wax: { setDacCustodianProposalPayload, tryApproveProposal, tryExecuteProposal },
-  } = useActions()
+  const setDacCustodianProposalPayload = useSyndicatesStore(
+    (state) => state.setDacCustodianProposalPayload
+  )
+  const tryApproveProposal = useSyndicatesStore((state) => state.tryApproveProposal)
+  const tryExecuteProposal = useSyndicatesStore((state) => state.tryExecuteProposal)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)
 
   const isCustodianDashboardPage = useMatch(PagePath.GovernanceCustodianDashboard)

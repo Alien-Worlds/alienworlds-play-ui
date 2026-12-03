@@ -1,1 +1,0 @@
-export { VoterHistory } from './VoterHistory'

@@ -3,17 +3,15 @@ import { VFC } from 'react'
 import { TotalVotePowerIcon } from '@alien-worlds/icons'
 import { Box, HStack, VStack, Text } from '@chakra-ui/react'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { useWalletDaoDetails } from 'graphql/hooks/useWalletDaoDetails'
 import { DaoWalletDetailsResponse } from 'graphql/types'
 import { useSessionStore } from 'shared/store/sessionStore'
 import { Colors } from 'shared/util/colors'
 import { formatNumber } from 'shared/util/numbers'
-import { useAppState } from 'store'
 
 export const PlanetaryVotePower: VFC = () => {
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   const walletId = useSessionStore((state) => state.walletId)
   const {
     walletDaoDetails,

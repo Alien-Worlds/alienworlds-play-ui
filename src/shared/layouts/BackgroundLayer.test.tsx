@@ -5,7 +5,7 @@ import { useSessionStore } from 'shared/store/sessionStore'
 
 import BackgroundLayer from './BackgroundLayer'
 
-// The syndicates pages' background follows Overmind's wax.selectedDacId.
+// The syndicates pages' background follows the selected planet (the syndicates store's selectedDacId).
 
 jest.mock('store', () => jest.requireActual('features/syndicates/testUtils/mockStore').storeMock)
 jest.mock(

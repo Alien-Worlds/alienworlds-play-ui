@@ -1,1 +1,0 @@
-export { VoteDecayPlanetDetails } from './VoteDecay'

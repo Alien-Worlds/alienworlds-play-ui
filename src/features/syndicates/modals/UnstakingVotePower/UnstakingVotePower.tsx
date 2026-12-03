@@ -16,6 +16,7 @@ import {
 } from '@chakra-ui/react'
 import styled from '@emotion/styled/macro'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { ErrorTypes } from 'features/syndicates/types/governanceTypes'
 import { motion } from 'framer-motion'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
@@ -33,7 +34,6 @@ import {
 } from 'shared/util/helpers'
 import { PlanetIconRGB } from 'shared/util/icons'
 import { formatNumber } from 'shared/util/numbers'
-import { useActions, useAppState } from 'store'
 import { DACUserStatusType, RequestState } from 'store/wax/types'
 
 const AnimatedBox = motion(Box)
@@ -61,14 +61,12 @@ const UnstakingVotePower = () => {
   const textRef = useRef<HTMLDivElement>()
   const [fontSize, setFontSize] = useState(49)
 
-  const {
-    wax: { selectedDacId, actionProgressState },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const actionProgressState = useSyndicatesStore((state) => state.actionProgressState)
   const walletId = useSessionStore((state) => state.walletId)
 
-  const {
-    wax: { tryUnstakeVotePower, resetActionProgressState },
-  } = useActions()
+  const tryUnstakeVotePower = useSyndicatesStore((state) => state.tryUnstakeVotePower)
+  const resetActionProgressState = useSyndicatesStore((state) => state.resetActionProgressState)
   const primaryModals = useModalStore((state) => state.primaryModals)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)
   const setSecondaryModalActive = useModalStore((state) => state.setSecondaryModalActive)

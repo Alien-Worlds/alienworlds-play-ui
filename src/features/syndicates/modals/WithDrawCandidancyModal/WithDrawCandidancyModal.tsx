@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 
 import { Button, BUTTON_SIZE, PlaceRing } from '@alien-worlds/uikit'
 import {
@@ -14,47 +14,36 @@ import {
   useBreakpointValue,
 } from '@chakra-ui/react'
 import { MemberTermsStatusBadge } from 'features/syndicates/components/MemberTermsStatusBadge/MemberTermsStatusBadge'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { motion } from 'framer-motion'
-import { find } from 'lodash'
+import { generatePath, useNavigate } from 'react-router-dom'
 import { useModalStore } from 'shared/store/modalStore'
-import { useSessionStore } from 'shared/store/sessionStore'
 import { Colors } from 'shared/util/colors'
 import { fallbackAvatarSrc } from 'shared/util/helpers'
-import { useActions, useAppState } from 'store'
-import { PlanetCandidateType } from 'store/wax/types'
+import { PagePath } from 'store/main/types'
 
 const AnimatedBox = motion(Box)
 
 const WithDrawCandidancyModal = () => {
-  const {
-    wax: { selectedDacCandidates, generatedCandidancyProposal },
-  } = useAppState()
-  const walletId = useSessionStore((state) => state.walletId)
+  const generatedCandidancyProposal = useSyndicatesStore(
+    (state) => state.generatedCandidancyProposal
+  )
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const navigate = useNavigate()
 
-  const {
-    wax: { withdrawCandidate },
-  } = useActions()
+  const withdrawCandidate = useSyndicatesStore((state) => state.withdrawCandidate)
   const primaryModals = useModalStore((state) => state.primaryModals)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)
-
-  const [candidate, setCandidate] = useState<PlanetCandidateType>(null)
 
   const handleClose = () => {
     setPrimaryModalActive({ modalName: 'WithDrawCandidancyModal', value: false })
   }
-  const handleSubmit = () => {
-    withdrawCandidate(generatedCandidancyProposal)
-  }
-  useEffect(() => {
-    const candidateProfile = find(
-      selectedDacCandidates,
-      (candidate) => candidate.account === walletId
-    )
-
-    if (candidateProfile) {
-      setCandidate(candidateProfile)
+  const handleSubmit = async () => {
+    const withdrawn = await withdrawCandidate(generatedCandidancyProposal)
+    if (withdrawn) {
+      navigate(generatePath(PagePath.GovernanceBecomeCandidate, { planetId: selectedDacId }))
     }
-  }, [walletId, selectedDacCandidates])
+  }
   const currentBreakpointButtonSize: keyof typeof BUTTON_SIZE = useBreakpointValue({
     base: 'sm',
     sm: 'sm',
@@ -90,13 +79,10 @@ const WithDrawCandidancyModal = () => {
               paddingTop={{ base: '100px', lg: 0 }}
             >
               <VStack gap={6}>
-                <MemberTermsStatusBadge
-                  isTermsSigned={candidate?.hasSignedCurrentDaoTerms}
-                  positionOffset={3}
-                >
+                <MemberTermsStatusBadge isTermsSigned={false} positionOffset={3}>
                   <PlaceRing
                     variant="placeA"
-                    src={candidate?.image}
+                    src={fallbackAvatarSrc}
                     radius={8.5}
                     fallbackSrc={fallbackAvatarSrc}
                   />

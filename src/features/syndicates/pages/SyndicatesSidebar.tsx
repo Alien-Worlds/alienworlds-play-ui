@@ -38,6 +38,7 @@ import { TooltipLocations } from 'features/glossary/utils/glossaryConst'
 import { PlanetImage } from 'features/mining/components/PlanetLand/Components/PlanetImage'
 import { Ellipsis } from 'features/syndicates/components/Ellipsis'
 import { PlanetSelectionSmall } from 'features/syndicates/components/PlanetSelectionSmall/PlanetSelectionSmall'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { useWalletDaoDetails } from 'graphql/hooks/useWalletDaoDetails'
 import { DAO_WALLET_DETAILS_QUERY } from 'graphql/queries/daoWalletDetails'
@@ -61,7 +62,6 @@ import { useScreenSize } from 'shared/util/hooks'
 import { PlanetIcon, PlanetIconRGB } from 'shared/util/icons'
 import { formatNumber } from 'shared/util/numbers'
 import { claimUnstake } from 'shared/wax/claims'
-import { useAppState, useActions } from 'store'
 import { PagePath } from 'store/main/types'
 import { DACUserStatusType } from 'store/wax/types'
 import { v4 as uuidv4 } from 'uuid'
@@ -165,15 +165,14 @@ const ResponsiveComponentValues = (currentBreakPoint: string): ResponsiveValuesT
 }
 
 export const SyndicatesSidebar = memo(() => {
-  const {
-    wax: { selectedDacId, isSyndicatesSidebarOpen },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const isSyndicatesSidebarOpen = useSyndicatesStore((state) => state.isSyndicatesSidebarOpen)
   const walletId = useSessionStore((state) => state.walletId)
   const isDemoUser = useSessionStore((state) => state.isDemoUser)
   const client = useApolloClient()
-  const {
-    wax: { getDAOInfo, tryCancelUnstake, setIsSyndicatesSidebarOpen },
-  } = useActions()
+  const getDAOInfo = useSyndicatesStore((state) => state.getDAOInfo)
+  const tryCancelUnstake = useSyndicatesStore((state) => state.tryCancelUnstake)
+  const setIsSyndicatesSidebarOpen = useSyndicatesStore((state) => state.setIsSyndicatesSidebarOpen)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)
   const setSecondaryModalActive = useModalStore((state) => state.setSecondaryModalActive)
   const navigate = useNavigate()

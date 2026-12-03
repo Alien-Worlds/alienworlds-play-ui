@@ -1,5 +1,3 @@
-import { useEffect } from 'react'
-
 import { CheckmarkIcon, ReadConstitionIcon } from '@alien-worlds/icons'
 import { Button, BUTTON_SIZE } from '@alien-worlds/uikit'
 import { Flex, Text, useBreakpointValue } from '@chakra-ui/react'
@@ -7,6 +5,8 @@ import styled from '@emotion/styled'
 import { GlossaryInfoIcon } from 'features/glossary/components/GlossaryInfoIcon/GlossaryInfoIcon'
 import { TooltipLocations } from 'features/glossary/utils/glossaryConst'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useGovernancePageVisit } from 'features/syndicates/hooks/useGovernancePageVisit'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { useWalletDaoDetails } from 'graphql/hooks/useWalletDaoDetails'
 import { DaoDetailsResponse, DaoWalletDetailsResponse } from 'graphql/types'
@@ -16,8 +16,7 @@ import { useGetMemberTerms } from 'shared/hooks/queries/wax/useGetMemberTerms'
 import { useModalStore } from 'shared/store/modalStore'
 import { useSessionStore } from 'shared/store/sessionStore'
 import { Colors } from 'shared/util/colors'
-import { useActions, useAppState } from 'store'
-import { SigningDACTermsState } from 'store/main/state'
+import { PagePath } from 'store/main/types'
 
 const ReactMarkdownWrapper = styled(ReactMarkdown)(() => ({
   ul: {
@@ -26,14 +25,9 @@ const ReactMarkdownWrapper = styled(ReactMarkdown)(() => ({
 }))
 
 export const PlanetMemberTerms = ({ isModal = false }) => {
-  const {
-    wax: { signPlanetMemberTerms },
-    main: { showGovernanceMemberTerms },
-  } = useActions()
-  const {
-    main: { signingDACTermsState },
-    wax: { selectedDacId },
-  } = useAppState()
+  const signPlanetMemberTerms = useSyndicatesStore((state) => state.signPlanetMemberTerms)
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const isSigningDACTerms = useSyndicatesStore((state) => state.isSigningDACTerms)
   const isDemoUser = useSessionStore((state) => state.isDemoUser)
   const walletId = useSessionStore((state) => state.walletId)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)
@@ -54,9 +48,7 @@ export const PlanetMemberTerms = ({ isModal = false }) => {
     await signPlanetMemberTerms(selectedDacId)
   }
 
-  useEffect(() => {
-    showGovernanceMemberTerms(planetId)
-  }, [planetId])
+  useGovernancePageVisit(PagePath.GovernanceMemberTerms, planetId)
   const currentButtonSize: keyof typeof BUTTON_SIZE = useBreakpointValue({
     base: 'md',
     sm: 'md',
@@ -120,7 +112,7 @@ export const PlanetMemberTerms = ({ isModal = false }) => {
           </>
 
           <Flex mt={10} justifyContent="center" pb="20px">
-            {signingDACTermsState === SigningDACTermsState.Unknown && !hasSignedCurrentDaoTerms && (
+            {!isSigningDACTerms && !hasSignedCurrentDaoTerms && (
               <Button
                 leftIcon={<ReadConstitionIcon boxSize={18} />}
                 variant="primary"
@@ -138,7 +130,7 @@ export const PlanetMemberTerms = ({ isModal = false }) => {
               </Button>
             )}
 
-            {signingDACTermsState === SigningDACTermsState.Unknown && hasSignedCurrentDaoTerms && (
+            {!isSigningDACTerms && hasSignedCurrentDaoTerms && (
               <Button
                 leftIcon={<CheckmarkIcon color={Colors.OCEAN_GREEN} />}
                 variant="info"
@@ -150,7 +142,7 @@ export const PlanetMemberTerms = ({ isModal = false }) => {
               </Button>
             )}
 
-            {signingDACTermsState === SigningDACTermsState.Signing && !hasSignedCurrentDaoTerms && (
+            {isSigningDACTerms && !hasSignedCurrentDaoTerms && (
               <Button
                 isLoading
                 variant="primary"

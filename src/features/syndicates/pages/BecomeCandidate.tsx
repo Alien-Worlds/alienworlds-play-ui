@@ -17,6 +17,8 @@ import styled from '@emotion/styled/macro'
 import { GlossaryInfoIcon } from 'features/glossary/components/GlossaryInfoIcon/GlossaryInfoIcon'
 import { TooltipLocations } from 'features/glossary/utils/glossaryConst'
 import { CouncilCandidateNotice } from 'features/syndicates/components/CouncilCandidateNotice/CouncilCandidateNotice'
+import { useGovernancePageVisit } from 'features/syndicates/hooks/useGovernancePageVisit'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { CandidacyProposalType } from 'features/syndicates/types/governanceTypes'
 import { Formik } from 'formik'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
@@ -40,7 +42,8 @@ import { convertPlanetIdToName, isUnionDAO } from 'shared/util/helpers'
 import { PlanetIcon } from 'shared/util/icons'
 import { getNftImage } from 'shared/util/nft'
 import { formatNumber } from 'shared/util/numbers'
-import { useActions, useAppState } from 'store'
+import { useAppState } from 'store'
+import { PagePath } from 'store/main/types'
 
 import { Constants } from '../../../shared/util/constants'
 
@@ -66,12 +69,14 @@ const FormGroupWrapper = styled(Flex)(() => ({
 }))
 
 export const BecomeCandidate = () => {
+  const setDacCandidacyProposalPayload = useSyndicatesStore(
+    (state) => state.setDacCandidacyProposalPayload
+  )
+  const checkWhitelist = useSyndicatesStore((state) => state.checkWhitelist)
+  const switchWhitelistToCustodian = useSyndicatesStore((state) => state.switchWhitelistToCustodian)
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   const {
-    main: { showGovernanceBecomeCandidatePage },
-    wax: { setDacCandidacyProposalPayload, checkWhitelist, switchWhitelistToCustodian },
-  } = useActions()
-  const {
-    wax: { currentTag, selectedDacId },
+    wax: { currentTag },
   } = useAppState()
   const avatarAsset = useAssetsStore((state) => state.avatarAsset)
   const walletId = useSessionStore((state) => state.walletId)
@@ -102,8 +107,8 @@ export const BecomeCandidate = () => {
 
   useEffect(() => {
     if (isUnionDAO(selectedDacId)) checkWhitelist(selectedDacId)
-    showGovernanceBecomeCandidatePage(planetId)
-  }, [planetId, showGovernanceBecomeCandidatePage])
+  }, [planetId])
+  useGovernancePageVisit(PagePath.GovernanceBecomeCandidate, planetId)
 
   function getParsedProfile() {
     const unparsedProfile = {

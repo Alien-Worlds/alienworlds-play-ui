@@ -13,6 +13,7 @@ import {
   Flex,
 } from '@chakra-ui/react'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { motion } from 'framer-motion'
 import { useWalletDaoDetails } from 'graphql/hooks/useWalletDaoDetails'
 import { DaoWalletDetailsResponse } from 'graphql/types'
@@ -22,16 +23,14 @@ import { useSessionStore } from 'shared/store/sessionStore'
 import { Colors } from 'shared/util/colors'
 import { convertPlanetIdToName } from 'shared/util/helpers'
 import { formatNumber } from 'shared/util/numbers'
-import { useAppState } from 'store'
 
 import { Constants } from '../../../../shared/util/constants'
 
 const AnimatedBox = motion(Box)
 
 const NotEnoughTokensToBecomeCandidateModal = () => {
-  const {
-    wax: { selectedDacId, currentDAOInfo },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const currentDAOInfo = useSyndicatesStore((state) => state.selectedDacInfo)
   const walletId = useSessionStore((state) => state.walletId)
 
   const secondaryModals = useModalStore((state) => state.secondaryModals)

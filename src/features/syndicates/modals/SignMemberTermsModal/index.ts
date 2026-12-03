@@ -1,1 +1,0 @@
-export { SignMemberTermsModal } from './SignMemberTermsModal'

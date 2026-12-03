@@ -26,6 +26,7 @@ import {
 import styled from '@emotion/styled/macro'
 import { PlanetImage } from 'features/mining/components/PlanetLand/Components/PlanetImage'
 import { ConfirmStakingPower } from 'features/syndicates/components/ConfirmStakingPower'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { Formik } from 'formik'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
@@ -41,7 +42,6 @@ import { validateAmount } from 'shared/util/formhelper'
 import { convertPlanetIdToName, getDacSymbol } from 'shared/util/helpers'
 import { PlanetIcon } from 'shared/util/icons'
 import { formatNumber } from 'shared/util/numbers'
-import { useActions, useAppState } from 'store'
 import { RequestState } from 'store/wax/types'
 
 const AnimatedBox = motion(Box)
@@ -68,22 +68,12 @@ const iconStyle: any = {
 const StakingVotePowerWithReleaseTimer = () => {
   const containerRef = useRef<HTMLDivElement>()
   const textRef = useRef<HTMLDivElement>()
-  const {
-    wax: {
-      selectedDacId,
-
-      actionProgressState,
-    },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const actionProgressState = useSyndicatesStore((state) => state.actionProgressState)
   const walletId = useSessionStore((state) => state.walletId)
 
-  const {
-    wax: {
-      tryStakeVotePower,
-
-      resetActionProgressState,
-    },
-  } = useActions()
+  const tryStakeVotePower = useSyndicatesStore((state) => state.tryStakeVotePower)
+  const resetActionProgressState = useSyndicatesStore((state) => state.resetActionProgressState)
   const primaryModals = useModalStore((state) => state.primaryModals)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)
   const [fontSize, setFontSize] = useState(49)

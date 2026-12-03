@@ -18,6 +18,7 @@ import {
   Center,
   useBreakpointValue,
 } from '@chakra-ui/react'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { motion } from 'framer-motion'
 import { DAO_DETAILS_QUERY } from 'graphql/queries'
 import { DAO_WALLET_DETAILS_QUERY } from 'graphql/queries/daoWalletDetails'
@@ -29,7 +30,6 @@ import { Colors } from 'shared/util/colors'
 import { fallbackAvatarSrc, getDacPlaceRingVariantByPlace, pluralize } from 'shared/util/helpers'
 import { useScreenSize } from 'shared/util/hooks'
 import { formatNumber } from 'shared/util/numbers'
-import { useActions, useAppState } from 'store'
 import { RequestState } from 'store/wax/types'
 
 const AnimatedBox = motion(Box)
@@ -39,13 +39,12 @@ interface CandidateCardProps {
 }
 
 const SignVoteModal = () => {
-  const {
-    wax: { resetActionProgressState, tryVotingCandidates },
-  } = useActions()
+  const resetActionProgressState = useSyndicatesStore((state) => state.resetActionProgressState)
+  const tryVotingCandidates = useSyndicatesStore((state) => state.tryVotingCandidates)
   const client = useApolloClient()
-  const {
-    wax: { selectedDacId, votedCandidatesList, actionProgressState },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const votedCandidatesList = useSyndicatesStore((state) => state.votedCandidatesList)
+  const actionProgressState = useSyndicatesStore((state) => state.actionProgressState)
   const isDemoUser = useSessionStore((state) => state.isDemoUser)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)
   const primaryModals = useModalStore((state) => state.primaryModals)

@@ -63,14 +63,14 @@ describe('NotEnoughTokensToBecomeCandidateModal', () => {
     mockGraphql({ walletDaoDetails: buildWalletDaoDetails({ stake_details: stakeDetails }) })
     mockStore({
       state: {
-        wax: { selectedDacId: 'kavian', currentDAOInfo: { lockupAsset: '50000.0000 TLM' } },
+        wax: { selectedDacId: 'kavian', selectedDacInfo: { lockupAsset: '50000.0000 TLM' } },
       },
     })
     openSecondary('NotEnoughTokensToBecomeCandidateModal')
     renderSyndicates(<NotEnoughTokensToBecomeCandidateModal />)
   }
 
-  it("states the missing lockup from wax.currentDAOInfo, less what's staked", () => {
+  it("states the missing lockup from the DAO info, less what's staked", () => {
     setup({ staked_amount: '10000.0000 KAV', available_tlm_in_dao: '0.0000 KAV' })
 
     expect(screen.getByText(/You will need/)).toHaveTextContent(

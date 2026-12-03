@@ -5,10 +5,12 @@ import { CandidateCard } from 'features/syndicates/components/CandidateCard/Cand
 import { CandidateListFull } from 'features/syndicates/components/CandidateListFull/CandidateListFull'
 import { CandidateListSmall } from 'features/syndicates/components/CandidateListSmall/CandidateListSmall'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useGovernancePageVisit } from 'features/syndicates/hooks/useGovernancePageVisit'
 import {
   CandidateButtonState,
   candidatesSortOptions,
 } from 'features/syndicates/pages/CandidateListHelper'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { sortCandidates } from 'features/syndicates/utils/GovernanceHelper'
 import { useStructuredDaoDetail } from 'graphql/hooks/useStructuredDaoDetail'
 import { useWalletDaoDetails } from 'graphql/hooks/useWalletDaoDetails'
@@ -19,26 +21,21 @@ import { useClickAway } from 'react-use'
 import { useModalStore } from 'shared/store/modalStore'
 import { useSessionStore } from 'shared/store/sessionStore'
 import { useScreenSize } from 'shared/util/hooks'
-import { useActions, useAppState } from 'store'
-import { toastErrorMessage } from 'store/main/actions'
+import { toastErrorMessage } from 'shared/util/toast'
+import { useAppState } from 'store'
 import { PagePath } from 'store/main/types'
 
 export const CandidateListPage = () => {
-  const {
-    wax: { updateVotedCandidates },
-    main: { showGovernanceSignCandidateVotePage },
-  } = useActions()
+  const updateVotedCandidates = useSyndicatesStore((state) => state.updateVotedCandidates)
   const setPrimaryModalActive = useModalStore((state) => state.setPrimaryModalActive)
   const setSecondaryModalActive = useModalStore((state) => state.setSecondaryModalActive)
+  const votedCandidatesList = useSyndicatesStore((state) => state.votedCandidatesList)
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const selectedDacCandidateWalletId = useSyndicatesStore(
+    (state) => state.selectedDacCandidateWalletId
+  )
   const {
-    wax: {
-      votedCandidatesList,
-
-      termsAccepted,
-
-      selectedDacId,
-      selectedDacCandidateWalletId,
-    },
+    wax: { termsAccepted },
   } = useAppState()
   const walletId = useSessionStore((state) => state.walletId)
 
@@ -207,9 +204,9 @@ export const CandidateListPage = () => {
     }
   }, [isAlreadyVotedTwo])
 
-  useEffect(() => {
-    showGovernanceSignCandidateVotePage({ id: planetId, walletId: walletIdParam })
-  }, [])
+  useGovernancePageVisit(PagePath.GovernanceSignCandidateVote, planetId, {
+    candidateWalletId: walletIdParam,
+  })
 
   useEffect(() => {
     const newSortedCandidates = sortCandidates(

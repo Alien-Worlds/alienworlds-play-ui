@@ -167,14 +167,6 @@ export const getDefaultSyncAi = () =>
       isInProgress: false,
       executeAfter: DateTime.now(),
     },
-    refunds: {
-      isInProgress: false,
-      executeAfter: DateTime.now(),
-    },
-    selectedDacCandidatesCustodians: {
-      isInProgress: false,
-      executeAfter: DateTime.now(),
-    },
     rewardsClaims: {
       isInProgress: false,
       executeAfter: DateTime.now(),

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 
 import {
   GovernanceIcon3,
@@ -11,6 +11,8 @@ import { Button } from '@alien-worlds/uikit'
 import { Flex, Text, Box, Grid, GridItem, Heading, Image, Hide } from '@chakra-ui/react'
 import { PlanetImage } from 'features/mining/components/PlanetLand/Components/PlanetImage'
 import { getPlanetGradient } from 'features/mining/utils/planet'
+import { useGovernancePageVisit } from 'features/syndicates/hooks/useGovernancePageVisit'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { getPlanetImages } from 'features/syndicates/utils/GovernanceHelper'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { useDaoGlobals } from 'graphql/hooks/useDaoGlobals'
@@ -31,26 +33,20 @@ import { collectEvent } from 'shared/util/analytics'
 import { Colors } from 'shared/util/colors'
 import { convertPlanetIdToName, unionDAOFinder } from 'shared/util/helpers'
 import { formatNumber } from 'shared/util/numbers'
-import { useActions, useAppState } from 'store'
 import { PagePath } from 'store/main/types'
 
 import { Constants } from '../../../shared/util/constants'
 export const DaoSelect = () => {
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   const walletId = useSessionStore((state) => state.walletId)
-  const {
-    wax: { getDAOInfo, setSelectedDacId },
-    main: { showGovernanceDaoSelect },
-  } = useActions()
+  const getDAOInfo = useSyndicatesStore((state) => state.getDAOInfo)
+  const setSelectedDacId = useSyndicatesStore((state) => state.setSelectedDacId)
   const planetImages = getPlanetImages(selectedDacId)
 
   const { planetId } = useParams()
   const navigate = useNavigate()
-  useEffect(() => {
-    showGovernanceDaoSelect(planetId)
-  }, [])
+  // Reported as the details page, as it always was.
+  useGovernancePageVisit(PagePath.GovernanceDetails, planetId)
 
   const { dacTreasury }: { dacTreasury: DaoTreasuryResponse[] } = useDaoTreasuries([
     selectedDacId,

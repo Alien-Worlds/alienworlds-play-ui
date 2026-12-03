@@ -17,7 +17,7 @@ import { useSessionStore } from 'shared/store/sessionStore'
 import { RequestState } from 'store/wax/types'
 
 // The three vote power staking modals share one flow: enter an amount, confirm on
-// ConfirmStakingPower, call wax.tryStakeVotePower, and close once wax.actionProgressState
+// ConfirmStakingPower, call tryStakeVotePower, and close once actionProgressState
 // reports success.
 
 jest.mock('store', () => jest.requireActual('features/syndicates/testUtils/mockStore').storeMock)

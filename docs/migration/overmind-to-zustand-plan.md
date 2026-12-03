@@ -294,7 +294,44 @@ logically isolated, or shared with another feature."
   it read; a load in flight when `reloadMissions` runs can still land after it (e.g. mid wallet
   switch); `GA_CHAIN_CHANGED` was only sent from the dead `onChainChanged`, so it is never sent.
 
-### syndicates — characterisation tests done (`feature/syndicates-testing`)
+### syndicates — done (`feature/syndicates-testing`, `fix/syndicates-bugs`, `feature/syndicates-store-zustand-migration`, release 5.4.0)
+- Overmind's syndicates state, transactions and page visits are gone. In their place:
+  - `features/syndicates/store/syndicatesStore.ts` (`useSyndicatesStore`): the selected DAO
+    (`selectedDacId`, Naron by default) and its DAO info, the union verification status
+    (`userWhitelistStatus`), the vote / vote power progress (`actionProgressState`), the voted
+    candidates, the candidacy, withdrawal and proposal payloads the modals pass on, the candidate
+    from the URL, the sidebar's open state and `isSigningDACTerms`. Its actions are the 19
+    transactions (`tryStake` … `tryExecuteProposal`), `getDAOInfo`, `checkWhitelist` /
+    `switchWhitelistToCustodian` and the setters. Transactions resolve `true` on success; a failure
+    is toasted and resolves `false`; without a wallet nothing is sent.
+  - `utils/syndicatesActions.ts`: builders for every transaction's actions (and the msig proposal
+    wrapper), signed with `shared/wax/transact`. `utils/syndicatesApi.ts`: the DAO API and
+    whitelist reads. The payloads are asserted field-for-field in
+    `store/syndicatesTransactions.test.ts`, the same assertions that pinned the Overmind effects.
+  - `hooks/useGovernancePageVisit.ts`: replaces the `main.showGovernance*` actions (closes the
+    drawer, selects the planet in the URL, reports the visit).
+  - `modalStore.selectedDrawerView` / `setSelectedDrawerView` (the top bar's tabs and the main
+    drawer); the five dead modals are gone from `modalStore` and `ModalLayout`.
+  - After the move syndicates reads only `wax.currentTag` (the candidate's name) and
+    `wax.termsAccepted` from Overmind; both are session state for the final phase.
+- Behaviour changes in the move:
+  - `useGovernancePageVisit` reports `{ location, planet }`: the always-0 `stakedTokens` is gone.
+    DAO Select still reports itself as the details page. An unknown planet in the URL goes to
+    `/syndicates` for every page (DAO Select went to the unfilled `/dao/:planetId`).
+  - `getDAOInfo` makes one request: the union's info (`selectedUnionDacInfo`) was never read.
+    `PlanetaryCustodianBudget` loads it once per DAO; before it reloaded whenever the info changed.
+  - After registering or withdrawing a candidacy the modal navigates (it was the Overmind action).
+  - Dropped: the 10s auto-expiry of the member terms signing flag (`isSigningDACTerms` is cleared
+    when the transaction ends) and of the vote progress (it is set to failed or succeeded). The
+    `main.syncAi` reschedules after transactions (nothing read those slots; the components refetch
+    their GraphQL queries) and their `refunds` / `selectedDacCandidatesCustodians` slots.
+  - `PlanetaryVotePowerReceived` shows the candidate's `total_vote_power` (it always showed 0).
+    `WithDrawCandidancyModal` shows the fallback avatar it always showed.
+- The characterisation tests came first. The Overmind ones (`wax` governance actions and effects,
+  `main` page visits) became `store/syndicatesStore.test.ts`, `store/syndicatesTransactions.test.ts`,
+  `utils/syndicatesApi.test.ts` and `hooks/useGovernancePageVisit.test.tsx`; the component tests kept
+  their setup, because `testUtils/mockStore` seeds the Zustand stores from `state.wax` /
+  `actions.wax`. What follows is how it was before the move.
 - Syndicates had no tests. These pin how it behaves on Overmind today, so the move can be checked
   against them:
   - `store/wax/governanceActions.test.ts`: the governance `wax` actions (what each sends, toasts,
@@ -317,7 +354,7 @@ logically isolated, or shared with another feature."
   (uikit `Button` / `FormField` / `PlaceRing`, react-select, react-markdown, the 3D carousel,
   Apollo's client, `ResizeObserver`). For the migration, seed the new stores from `mockStore` as
   missions did, so the component tests keep their setup.
-- What syndicates reads from Overmind, i.e. what moves:
+- What syndicates read from Overmind, i.e. what moved:
   - `wax.selectedDacId` / `setSelectedDacId`: about 30 syndicates files, plus
     `profile/PlanetaryTokens`, `BackgroundLayer` and `GovernanceLayout`.
   - Transactions: `tryStake`, `tryUnstake`, `tryCancelUnstake`, `tryStakeVotePower`,
@@ -336,7 +373,7 @@ logically isolated, or shared with another feature."
     planet from the URL (`isValidDacId`) and send an unknown one back to `/syndicates`.
   - Session state left for the final phase: `wax.currentTag` (the candidate's name),
     `wax.termsAccepted` (loaded at login, checked before voting).
-- Dead code to delete rather than port:
+- Dead code, deleted in the move rather than ported:
   - Only ever reset, never filled: `selectedDacCandidates`, `selectedDacCustodians`,
     `dacCustodianProposals`. So `filterredAndSortedProposals`, the proposals filter
     (`proposalsFilter`, `setProposalsFilter`, `triggerFilterAndSortProposals`, and
@@ -390,7 +427,7 @@ logically isolated, or shared with another feature."
   - Top bar / main drawer indexes don't line up: the tabs are Mining 0, Missions 1, Landowner 2,
     the icons Mining, Governance, Missions, Land, and the drawer shows Mining, Syndicates,
     Landowner, Missions. So the second tab opens the syndicates view, and the missions view (3)
-    can't be reached from the tabs.
+    can't be reached from the tabs. (Still so after the move.)
   - `ConvertPlanetaryTokenModal` reports `availableTokens: undefined` (it indexes a number).
 
 ## Shared session & transactions
@@ -427,9 +464,8 @@ away in the final phase below.
    - 6b. Shared read hooks in `shared/hooks/queries` (AW offers, level offers, member terms,
      templates; the unused user points hook deleted). (5.3.8)
 7. `missions` (own namespace, with `web3`). (done, 5.3.9)
-   Then `syndicates` (largest). Characterisation tests first, as for mining and missions (done,
-   `feature/syndicates-testing`, #119), then four of the bugs they found (`fix/syndicates-bugs`),
-   then the move.
+   Then `syndicates` (largest). Characterisation tests first, as for mining and missions (#119),
+   then four of the bugs they found (#120), then the move. (done, 5.4.0)
 8. **Final: session/auth** — once features no longer read session state from Overmind:
    - Move login / logout / `switchWallet` / session restore out of `main/actions.ts` into Zustand,
      writing `sessionStore` directly.
@@ -444,8 +480,9 @@ away in the final phase below.
      - the onboarding flow (`wax.onboarding`, `setOnboarding`, `executeOnboarding`; used by
        inventory, missions and onboarding);
      - the 1s clock `main.runtimeInSeconds` (read by missions' `useMissionTimes`).
-   - Shared UI state still in `wax`: `selectedDrawerView`, `isSyndicatesSidebarOpen`, `resources`,
-     `setTag` / `isSettingTag`. Move each with its main consumer (syndicates sidebar, top bar).
+   - Shared UI state still in `wax`: `resources` (`WaxResources`, `NetworkResourcesModal`),
+     `setTag` / `isSettingTag` / `currentTag` (top bar `Tag`, read by syndicates' candidacy pages),
+     `termsAccepted` (loaded at login, checked before voting). Move each with its main consumer.
 
 ## Branch naming
 
@@ -460,7 +497,7 @@ now-merged `feature/<name>-testing-tailwind-store-refactor` branches from PR #67
 - `feature/profile-store-zustand-migration`, `feature/leaderboard-store-zustand-migration`,
   `feature/outpost-store-zustand-migration`, `feature/shared-queries-zustand-migration`
 - `feature/missions-testing`, `fix/missions-bugs`, `feature/missions-store-zustand-migration`
-- `feature/syndicates-testing`, `fix/syndicates-bugs`
+- `feature/syndicates-testing`, `fix/syndicates-bugs`, `feature/syndicates-store-zustand-migration`
 
 Release flow: cut `release/x.y.z` from `main` with a "Bump version" commit (`package.json` and
 the sidebar footer), merge each finished branch into it (since 5.3.9, straight into the release

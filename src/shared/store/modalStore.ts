@@ -9,10 +9,8 @@ import { LandOwnerDrawerType } from 'store/main/types'
 import { create } from 'zustand'
 
 export type SecondaryModals = {
-  NotEnoughTokensGenericModal: boolean
   NotEnoughTokensToVoteModal: boolean
   NotSignedMemberTermsModal: boolean
-  SignMemberTermsModal: boolean
   ErrorModal: boolean
   NotEnoughTokensToBecomeCandidateModal: boolean
   BlockchainSubmitDisclaimerModal: boolean
@@ -32,9 +30,6 @@ export type PrimaryModals = {
   LoadingModal: boolean
   ShiningModal: boolean
   LockCandidancyModal: boolean
-  UnstakeCandidancyModal: boolean
-  ProposalErrorModal: boolean
-  ResigningCustodianModal: boolean
   WithDrawCandidancyModal: boolean
   SignVoteModal: boolean
   CancelProposalModal: boolean
@@ -73,10 +68,8 @@ export type SetPrimaryModalActiveInput = {
 }
 
 const getDefaultSecondaryModalState = (): SecondaryModalState => ({
-  NotEnoughTokensGenericModal: false,
   NotEnoughTokensToVoteModal: false,
   NotSignedMemberTermsModal: false,
-  SignMemberTermsModal: false,
   ErrorModal: false,
   NotEnoughTokensToBecomeCandidateModal: false,
   BlockchainSubmitDisclaimerModal: false,
@@ -98,9 +91,6 @@ const getDefaultPrimaryModalState = (): PrimaryModalState => ({
   LoadingModal: false,
   ShiningModal: false,
   LockCandidancyModal: false,
-  UnstakeCandidancyModal: false,
-  ProposalErrorModal: false,
-  ResigningCustodianModal: false,
   WithDrawCandidancyModal: false,
   SignVoteModal: false,
   CancelProposalModal: false,
@@ -131,6 +121,8 @@ export interface ModalStore {
   isMainDrawerOpen: boolean
   /** The main sidebar is collapsed to icons. */
   isCompactSidebar: boolean
+  /** The main drawer's tab (mining, syndicates…), set by the top bar's tabs. */
+  selectedDrawerView: number | null
   isLandOwnerAddSlotDrawerOpen: boolean
   landOwnerDrawerPayload: LandOwnerDrawerType | null
   planetDetailsDrawer: PlanetDetailsDrawerState
@@ -144,6 +136,7 @@ export interface ModalStore {
   resetAllPrimaryModals: () => void
   toggleMainDrawer: (forceState?: boolean | null) => void
   toggleCompactSidebar: (forceState?: boolean | null) => void
+  setSelectedDrawerView: (viewIndex: number) => void
   setIsLandOwnerAddSlotDrawerOpen: (isOpen: boolean) => void
   setLandOwnerDrawerPayload: (payload: LandOwnerDrawerType) => void
   openPlanetDetailsDrawer: () => void
@@ -162,6 +155,7 @@ export const useModalStore = create<ModalStore>((set, get) => ({
   isModalActive: false,
   isMainDrawerOpen: false,
   isCompactSidebar: false,
+  selectedDrawerView: null,
   isLandOwnerAddSlotDrawerOpen: false,
   landOwnerDrawerPayload: null,
   planetDetailsDrawer: { isOpen: false },
@@ -238,6 +232,10 @@ export const useModalStore = create<ModalStore>((set, get) => ({
     set({
       isCompactSidebar: forceState !== null ? forceState : !get().isCompactSidebar,
     })
+  },
+
+  setSelectedDrawerView: (viewIndex) => {
+    set({ selectedDrawerView: viewIndex })
   },
 
   setIsLandOwnerAddSlotDrawerOpen: (isOpen) => {

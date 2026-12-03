@@ -13,6 +13,7 @@ import { TooltipLocations } from 'features/glossary/utils/glossaryConst'
 import { PlanetImage } from 'features/mining/components/PlanetLand/Components/PlanetImage'
 import { getPlanetGradient } from 'features/mining/utils/planet'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { useDaoGlobals } from 'graphql/hooks/useDaoGlobals'
 import { useDaoTreasuries } from 'graphql/hooks/useDaoTreasury'
@@ -32,7 +33,6 @@ import { getISODateUTC, isUnionDAO } from 'shared/util/helpers'
 import { useScreenSize } from 'shared/util/hooks'
 import { PlanetIcon } from 'shared/util/icons'
 import { formatNumber } from 'shared/util/numbers'
-import { useAppState } from 'store'
 import { DACUserStatusType } from 'store/wax/types'
 
 const planetIconStyle = {
@@ -53,9 +53,7 @@ const planetIconStyle = {
 }
 
 export const GovernanceHeader = memo(() => {
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   const isDemoUser = useSessionStore((state) => state.isDemoUser)
   const walletId = useSessionStore((state) => state.walletId)
 

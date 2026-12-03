@@ -1,37 +1,29 @@
-import React, { useEffect, useState, useMemo, memo } from 'react'
+import React, { useMemo, memo } from 'react'
 
 import { Box, Container, Flex } from '@chakra-ui/react'
 import { GovernanceHeader } from 'features/syndicates/components/GovernanceHeader'
 import { SyndicatesSidebar } from 'features/syndicates/pages/SyndicatesSidebar'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { useDaoDetails } from 'graphql/hooks/useDaoDetails'
 import { useDaoGlobals } from 'graphql/hooks/useDaoGlobals'
 import { useDaoTreasuries } from 'graphql/hooks/useDaoTreasury'
 import { useWalletDaoDetails } from 'graphql/hooks/useWalletDaoDetails'
 import { useWalletDetails } from 'graphql/hooks/useWalletDetails'
-import { Candidate } from 'graphql/types'
 import { Outlet, matchPath, useLocation, useMatch } from 'react-router-dom'
 import { useSessionStore } from 'shared/store/sessionStore'
 import { unionDAOFinder } from 'shared/util/helpers'
 import { useScreenSize } from 'shared/util/hooks'
-import { useActions, useAppState } from 'store'
 import { PagePath } from 'store/main/types'
 
 const GovernanceLayout = memo(() => {
-  const {
-    wax: { resetCandidatesList, resetCustodiansList, resetCustodiansProposalsList },
-  } = useActions()
-  const {
-    wax: { selectedDacId, votedCandidatesList, isSyndicatesSidebarOpen },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
+  const isSyndicatesSidebarOpen = useSyndicatesStore((state) => state.isSyndicatesSidebarOpen)
   const walletId = useSessionStore((state) => state.walletId)
 
   const location = useLocation()
   const { isDesktop } = useScreenSize()
 
-  const [, setCandidatesList] = useState<Candidate[]>([])
-
   const memoizedSelectedDacId = useMemo(() => selectedDacId, [selectedDacId])
-  const memoizedVotedCandidateList = useMemo(() => votedCandidatesList, [votedCandidatesList])
   const disableHeader = useMatch(PagePath.GovernanceSelect)
 
   useDaoTreasuries([memoizedSelectedDacId, unionDAOFinder(memoizedSelectedDacId)])
@@ -41,26 +33,6 @@ const GovernanceLayout = memo(() => {
 
   useWalletDetails(walletId)
   useWalletDaoDetails({ dacId: memoizedSelectedDacId, walletId })
-
-  useEffect(() => {
-    if (memoizedVotedCandidateList) {
-      setCandidatesList(memoizedVotedCandidateList)
-    }
-    return () => {
-      setCandidatesList(null)
-    }
-  }, [memoizedVotedCandidateList])
-
-  useEffect(() => {
-    resetCustodiansList()
-    resetCandidatesList()
-    resetCustodiansProposalsList()
-    return () => {
-      resetCustodiansList()
-      resetCandidatesList()
-      resetCustodiansProposalsList()
-    }
-  }, [memoizedSelectedDacId])
 
   const contentStyle = {
     width: '100%',

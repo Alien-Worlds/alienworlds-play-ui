@@ -3,6 +3,7 @@ import { Flex, Box, Center, Text, VStack, Tooltip } from '@chakra-ui/react'
 import { AgnosticRouteObject } from '@remix-run/router'
 import { PlanetImage } from 'features/mining/components/PlanetLand/Components/PlanetImage'
 import { LoadingSpinner } from 'features/syndicates/components/LoadingSpinner/LoadingSpinner'
+import { useSyndicatesStore } from 'features/syndicates/store/syndicatesStore'
 import { useWalletDaoDetails } from 'graphql/hooks/useWalletDaoDetails'
 import { DaoWalletDetailsResponse } from 'graphql/types'
 import { endsWith, get, map, reject, replace, split, startCase, toNumber } from 'lodash'
@@ -20,7 +21,6 @@ import {
   unionToPlanetFinder,
 } from 'shared/util/helpers'
 import { useScreenSize } from 'shared/util/hooks'
-import { useAppState, useActions } from 'store'
 import { PagePath } from 'store/main/types'
 import { DACUserStatusType } from 'store/wax/types'
 import { v4 } from 'uuid'
@@ -63,14 +63,10 @@ const PlanetSelectionSmall = ({
   showBackNavigation?: boolean
   size?: string
 }) => {
-  const {
-    wax: { selectedDacId },
-  } = useAppState()
+  const selectedDacId = useSyndicatesStore((state) => state.selectedDacId)
   const walletId = useSessionStore((state) => state.walletId)
 
-  const {
-    wax: { setSelectedDacId },
-  } = useActions()
+  const setSelectedDacId = useSyndicatesStore((state) => state.setSelectedDacId)
 
   const isMainDrawerOpen = useModalStore((state) => state.isMainDrawerOpen)
   const toggleMainDrawer = useModalStore((state) => state.toggleMainDrawer)

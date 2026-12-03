@@ -9,7 +9,7 @@ import { useSessionStore } from 'shared/store/sessionStore'
 
 import GovernanceLayout from './GovernanceLayout'
 
-// The layout around the syndicates pages: what it reads and resets in Overmind's wax state.
+// The layout around the syndicates pages: what it loads for the selected planet.
 
 jest.mock('store', () => jest.requireActual('features/syndicates/testUtils/mockStore').storeMock)
 jest.mock(
@@ -40,22 +40,16 @@ jest.mock('features/syndicates/components/GovernanceHeader', () => ({
 }))
 
 const setup = (at = '/syndicates/kavian') => {
-  const wax = {
-    resetCandidatesList: jest.fn(),
-    resetCustodiansList: jest.fn(),
-    resetCustodiansProposalsList: jest.fn(),
-  }
   mockStore({
     state: {
       wax: { selectedDacId: 'kavian', votedCandidatesList: [], isSyndicatesSidebarOpen: true },
     },
-    actions: { wax },
   })
   const view = renderSyndicates(<GovernanceLayout />, {
     at,
     path: ['/syndicates', '/syndicates/:planetId', '/syndicates/:planetId/*'],
   })
-  return { ...wax, view }
+  return { view }
 }
 
 beforeEach(() => {
@@ -78,18 +72,13 @@ describe('GovernanceLayout', () => {
     })
   })
 
-  it('resets the (never filled) candidate, custodian and proposal lists per planet', () => {
-    const { resetCandidatesList, resetCustodiansList, resetCustodiansProposalsList, view } = setup()
-    expect(resetCandidatesList).toHaveBeenCalledTimes(1)
-    expect(resetCustodiansList).toHaveBeenCalledTimes(1)
-    expect(resetCustodiansProposalsList).toHaveBeenCalledTimes(1)
+  it('follows the selected planet', () => {
+    setup()
 
-    // Once on cleanup, once for the new planet.
     updateMockState('wax', { selectedDacId: 'magor' })
-    expect(resetCandidatesList).toHaveBeenCalledTimes(3)
 
-    view.unmount()
-    expect(resetCustodiansList).toHaveBeenCalledTimes(4)
+    expect(graphqlHooks.useDaoDetails).toHaveBeenLastCalledWith('magor')
+    expect(graphqlHooks.useDaoTreasuries).toHaveBeenLastCalledWith(['magor', 'magorunn'])
   })
 
   it('shows the sidebar and header on a planet', () => {
